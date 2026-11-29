@@ -123,6 +123,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Domain { get; set; }
 #endif
+        /// <summary>Days to look back for possible duplicate leads across the organization. Zero disables detection.</summary>
+        public int? DuplicateLeadLookbackDays { get; set; }
         /// <summary>Employer Identification Number used for organization and 10DLC verification.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -287,6 +289,7 @@ namespace Leadping.OpenApiClient.Models
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "domain", n => { Domain = n.GetStringValue(); } },
+                { "duplicateLeadLookbackDays", n => { DuplicateLeadLookbackDays = n.GetIntValue(); } },
                 { "ein", n => { Ein = n.GetStringValue(); } },
                 { "einDocument", n => { EinDocument = n.GetObjectValue<global::Leadping.OpenApiClient.Models.OrganizationResponse_einDocument>(global::Leadping.OpenApiClient.Models.OrganizationResponse_einDocument.CreateFromDiscriminatorValue); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
@@ -337,6 +340,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("domain", Domain);
+            writer.WriteIntValue("duplicateLeadLookbackDays", DuplicateLeadLookbackDays);
             writer.WriteStringValue("ein", Ein);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.OrganizationResponse_einDocument>("einDocument", EinDocument);
             writer.WriteBoolValue("enabled", Enabled);

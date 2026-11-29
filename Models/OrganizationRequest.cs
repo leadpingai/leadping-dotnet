@@ -47,6 +47,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Description { get; set; }
 #endif
+        /// <summary>Days to look back for possible duplicate leads across the organization. Zero disables detection.</summary>
+        public int? DuplicateLeadLookbackDays { get; set; }
         /// <summary>Employer Identification Number used for organization and 10DLC verification.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -161,6 +163,7 @@ namespace Leadping.OpenApiClient.Models
                 { "automaticallyMarkLeadsMessaged", n => { AutomaticallyMarkLeadsMessaged = n.GetBoolValue(); } },
                 { "calledLeadStatusId", n => { CalledLeadStatusId = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "duplicateLeadLookbackDays", n => { DuplicateLeadLookbackDays = n.GetIntValue(); } },
                 { "ein", n => { Ein = n.GetStringValue(); } },
                 { "isYoungerThan90", n => { IsYoungerThan90 = n.GetBoolValue(); } },
                 { "messagedLeadStatusId", n => { MessagedLeadStatusId = n.GetStringValue(); } },
@@ -188,6 +191,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteBoolValue("automaticallyMarkLeadsMessaged", AutomaticallyMarkLeadsMessaged);
             writer.WriteStringValue("calledLeadStatusId", CalledLeadStatusId);
             writer.WriteStringValue("description", Description);
+            writer.WriteIntValue("duplicateLeadLookbackDays", DuplicateLeadLookbackDays);
             writer.WriteStringValue("ein", Ein);
             writer.WriteBoolValue("isYoungerThan90", IsYoungerThan90);
             writer.WriteStringValue("messagedLeadStatusId", MessagedLeadStatusId);

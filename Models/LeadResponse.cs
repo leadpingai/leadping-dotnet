@@ -145,6 +145,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.LeadResponse_phoneIdentity PhoneIdentity { get; set; }
 #endif
+        /// <summary>An intake match. Earlier lead details are supplied only when visible to the viewer.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Leadping.OpenApiClient.Models.LeadResponse_possibleDuplicate? PossibleDuplicate { get; set; }
+#nullable restore
+#else
+        public global::Leadping.OpenApiClient.Models.LeadResponse_possibleDuplicate PossibleDuplicate { get; set; }
+#endif
         /// <summary>Defines the asynchronous verification and enrichment lifecycle for a lead.</summary>
         public global::Leadping.OpenApiClient.Models.LeadResponse_processingStatus? ProcessingStatus { get; set; }
         /// <summary>UTC timestamp when the processing stage last changed.</summary>
@@ -229,6 +237,7 @@ namespace Leadping.OpenApiClient.Models
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadMetadata>(global::Leadping.OpenApiClient.Models.LeadMetadata.CreateFromDiscriminatorValue); } },
                 { "modifiedAt", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "phoneIdentity", n => { PhoneIdentity = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_phoneIdentity>(global::Leadping.OpenApiClient.Models.LeadResponse_phoneIdentity.CreateFromDiscriminatorValue); } },
+                { "possibleDuplicate", n => { PossibleDuplicate = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_possibleDuplicate>(global::Leadping.OpenApiClient.Models.LeadResponse_possibleDuplicate.CreateFromDiscriminatorValue); } },
                 { "processingStatus", n => { ProcessingStatus = n.GetEnumValue<global::Leadping.OpenApiClient.Models.LeadResponse_processingStatus>(); } },
                 { "processingStatusChangedAt", n => { ProcessingStatusChangedAt = n.GetDateTimeOffsetValue(); } },
                 { "processingStatusReason", n => { ProcessingStatusReason = n.GetStringValue(); } },
@@ -267,6 +276,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadMetadata>("metadata", Metadata);
             writer.WriteDateTimeOffsetValue("modifiedAt", ModifiedAt);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_phoneIdentity>("phoneIdentity", PhoneIdentity);
+            writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_possibleDuplicate>("possibleDuplicate", PossibleDuplicate);
             writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.LeadResponse_processingStatus>("processingStatus", ProcessingStatus);
             writer.WriteDateTimeOffsetValue("processingStatusChangedAt", ProcessingStatusChangedAt);
             writer.WriteStringValue("processingStatusReason", ProcessingStatusReason);
