@@ -75,6 +75,30 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>Statuses excluded from Next call.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? NextCallExcludedStatusIds { get; set; }
+#nullable restore
+#else
+        public List<string> NextCallExcludedStatusIds { get; set; }
+#endif
+        /// <summary>Tags that exclude a lead from Next call.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? NextCallExcludedTagIds { get; set; }
+#nullable restore
+#else
+        public List<string> NextCallExcludedTagIds { get; set; }
+#endif
+        /// <summary>Additional statuses eligible for Next call.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? NextCallIncludedStatusIds { get; set; }
+#nullable restore
+#else
+        public List<string> NextCallIncludedStatusIds { get; set; }
+#endif
         /// <summary>Main service or offer described during organization setup.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -168,6 +192,9 @@ namespace Leadping.OpenApiClient.Models
                 { "isYoungerThan90", n => { IsYoungerThan90 = n.GetBoolValue(); } },
                 { "messagedLeadStatusId", n => { MessagedLeadStatusId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "nextCallExcludedStatusIds", n => { NextCallExcludedStatusIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "nextCallExcludedTagIds", n => { NextCallExcludedTagIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "nextCallIncludedStatusIds", n => { NextCallIncludedStatusIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "offer", n => { Offer = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "secondaryName", n => { SecondaryName = n.GetStringValue(); } },
@@ -196,6 +223,9 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteBoolValue("isYoungerThan90", IsYoungerThan90);
             writer.WriteStringValue("messagedLeadStatusId", MessagedLeadStatusId);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfPrimitiveValues<string>("nextCallExcludedStatusIds", NextCallExcludedStatusIds);
+            writer.WriteCollectionOfPrimitiveValues<string>("nextCallExcludedTagIds", NextCallExcludedTagIds);
+            writer.WriteCollectionOfPrimitiveValues<string>("nextCallIncludedStatusIds", NextCallIncludedStatusIds);
             writer.WriteStringValue("offer", Offer);
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("secondaryName", SecondaryName);

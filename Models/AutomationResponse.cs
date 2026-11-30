@@ -115,6 +115,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string OrganizationId { get; set; }
 #endif
+        /// <summary>When the current automation version was saved and its schedule started.</summary>
+        public DateTimeOffset? ScheduleStartedAt { get; set; }
         /// <summary>Scope that limits where this automation configuration response applies in Leadping.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -199,6 +201,7 @@ namespace Leadping.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "organization", n => { Organization = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationResponse_organization>(global::Leadping.OpenApiClient.Models.AutomationResponse_organization.CreateFromDiscriminatorValue); } },
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
+                { "scheduleStartedAt", n => { ScheduleStartedAt = n.GetDateTimeOffsetValue(); } },
                 { "scope", n => { Scope = n.GetStringValue(); } },
                 { "timeZoneId", n => { TimeZoneId = n.GetStringValue(); } },
                 { "triggers", n => { Triggers = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationTrigger>(global::Leadping.OpenApiClient.Models.AutomationTrigger.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -231,6 +234,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationResponse_organization>("organization", Organization);
             writer.WriteStringValue("organizationId", OrganizationId);
+            writer.WriteDateTimeOffsetValue("scheduleStartedAt", ScheduleStartedAt);
             writer.WriteStringValue("scope", Scope);
             writer.WriteStringValue("timeZoneId", TimeZoneId);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationTrigger>("triggers", Triggers);

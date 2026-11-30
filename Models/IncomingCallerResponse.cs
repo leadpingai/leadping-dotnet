@@ -15,6 +15,22 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The matched lead&apos;s profile image, when available.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LeadAvatarUrl { get; set; }
+#nullable restore
+#else
+        public string LeadAvatarUrl { get; set; }
+#endif
+        /// <summary>The matched lead&apos;s email for Gravatar fallback.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LeadEmail { get; set; }
+#nullable restore
+#else
+        public string LeadEmail { get; set; }
+#endif
         /// <summary>The lead associated with the caller in the current organization.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -56,6 +72,8 @@ namespace Leadping.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "leadAvatarUrl", n => { LeadAvatarUrl = n.GetStringValue(); } },
+                { "leadEmail", n => { LeadEmail = n.GetStringValue(); } },
                 { "leadId", n => { LeadId = n.GetStringValue(); } },
                 { "leadName", n => { LeadName = n.GetStringValue(); } },
             };
@@ -67,6 +85,8 @@ namespace Leadping.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("leadAvatarUrl", LeadAvatarUrl);
+            writer.WriteStringValue("leadEmail", LeadEmail);
             writer.WriteStringValue("leadId", LeadId);
             writer.WriteStringValue("leadName", LeadName);
             writer.WriteAdditionalData(AdditionalData);
