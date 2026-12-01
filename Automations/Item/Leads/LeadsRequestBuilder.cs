@@ -19,7 +19,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
     public partial class LeadsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.automations.item.leads.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The lead identifier.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Automations.Item.Leads.Item.WithLeadItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Automations.Item.Leads.Item.WithLeadItemRequestBuilder this[string position]
         {
@@ -47,13 +47,14 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
         {
         }
         /// <summary>
-        /// Lists the leads currently enrolled in an automation that the caller can view.
+        /// Each entry identifies a lead by ID and display name.
         /// </summary>
         /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.IdNamePair&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 401 status code</exception>
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 403 status code</exception>
+        /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 404 status code</exception>
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -69,13 +70,14 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
             {
                 { "401", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "403", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
+                { "404", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "429", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
             };
             var collectionResult = await RequestAdapter.SendCollectionAsync<global::Leadping.OpenApiClient.Models.IdNamePair>(requestInfo, global::Leadping.OpenApiClient.Models.IdNamePair.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists the leads currently enrolled in an automation that the caller can view.
+        /// Each entry identifies a lead by ID and display name.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -90,7 +92,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

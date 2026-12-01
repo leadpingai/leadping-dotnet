@@ -79,5 +79,9 @@ namespace Leadping.OpenApiClient.Models
         #pragma warning disable CS1591
         Automation_run,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ai_credit")]
+        #pragma warning disable CS1591
+        Ai_credit,
+        #pragma warning restore CS1591
     }
 }

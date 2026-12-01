@@ -63,8 +63,16 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Number { get; set; }
 #endif
-        /// <summary>Whether Telnyx rejected SMS routing to this destination with error 40001.</summary>
+        /// <summary>Whether a recipient-specific carrier rejection currently blocks texting.</summary>
         public bool? SmsNotRoutable { get; set; }
+        /// <summary>The provider error code responsible for the current texting restriction.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SmsRestrictionCode { get; set; }
+#nullable restore
+#else
+        public string SmsRestrictionCode { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.PhoneIdentityResponse"/> and sets the default values.
         /// </summary>
@@ -100,6 +108,7 @@ namespace Leadping.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
                 { "smsNotRoutable", n => { SmsNotRoutable = n.GetBoolValue(); } },
+                { "smsRestrictionCode", n => { SmsRestrictionCode = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -119,6 +128,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("number", Number);
             writer.WriteBoolValue("smsNotRoutable", SmsNotRoutable);
+            writer.WriteStringValue("smsRestrictionCode", SmsRestrictionCode);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

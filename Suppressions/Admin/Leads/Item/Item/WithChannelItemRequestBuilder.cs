@@ -16,7 +16,7 @@ namespace Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.Item
     public partial class WithChannelItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.suppressions.admin.leads.item.item.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Whether the lead opted in to the specified channel.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.Item.Item.WithOptedInItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.Item.Item.WithOptedInItemRequestBuilder this[bool position]
         {

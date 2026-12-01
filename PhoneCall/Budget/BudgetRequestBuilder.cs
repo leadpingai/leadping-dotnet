@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Budget
         {
         }
         /// <summary>
-        /// Checks whether wallet credit and spending limits allow the current organization to start a call.
+        /// Uses the current organization to determine the wallet and spending limits that apply.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.CallBudgetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Budget
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.CallBudgetResponse>(requestInfo, global::Leadping.OpenApiClient.Models.CallBudgetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Checks whether wallet credit and spending limits allow the current organization to start a call.
+        /// Uses the current organization to determine the wallet and spending limits that apply.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -76,7 +76,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Budget
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

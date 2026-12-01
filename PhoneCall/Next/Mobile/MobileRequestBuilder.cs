@@ -16,7 +16,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Next.Mobile
     public partial class MobileRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.phoneCall.next.mobile.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The identifier to reuse when retrying the same request.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.PhoneCall.Next.Mobile.Item.WithRequestItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.PhoneCall.Next.Mobile.Item.WithRequestItemRequestBuilder this[Guid position]
         {

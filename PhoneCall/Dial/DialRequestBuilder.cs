@@ -16,7 +16,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Dial
     public partial class DialRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.phoneCall.dial.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The identifier to reuse when retrying the same request.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.PhoneCall.Dial.Item.WithRequestItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.PhoneCall.Dial.Item.WithRequestItemRequestBuilder this[Guid position]
         {

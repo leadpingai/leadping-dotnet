@@ -16,7 +16,7 @@ namespace Leadping.OpenApiClient.Suppressions.Admin.Leads
     public partial class LeadsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.suppressions.admin.leads.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The lead identifier.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.WithLeadItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.WithLeadItemRequestBuilder this[string position]
         {

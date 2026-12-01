@@ -16,7 +16,7 @@ namespace Leadping.OpenApiClient.Suppressions.Admin.Leads.Item
     public partial class WithLeadItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.suppressions.admin.leads.item.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The consent channel, SMS or voice.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.Item.WithChannelItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.Item.WithChannelItemRequestBuilder this[string position]
         {

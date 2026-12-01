@@ -16,7 +16,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads.Item.Run
     public partial class RunRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.automations.item.leads.item.run.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The identifier to reuse when retrying the same request.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Automations.Item.Leads.Item.Run.Item.WithRequestItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Automations.Item.Leads.Item.Run.Item.WithRequestItemRequestBuilder this[Guid position]
         {

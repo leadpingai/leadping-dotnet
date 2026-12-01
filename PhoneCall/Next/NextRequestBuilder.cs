@@ -22,7 +22,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Next
             get => new global::Leadping.OpenApiClient.PhoneCall.Next.Mobile.MobileRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Leadping.OpenApiClient.phoneCall.next.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The identifier to reuse when retrying the same request.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.PhoneCall.Next.Item.WithRequestItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.PhoneCall.Next.Item.WithRequestItemRequestBuilder this[Guid position]
         {

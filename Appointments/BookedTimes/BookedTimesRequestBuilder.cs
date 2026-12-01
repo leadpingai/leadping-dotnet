@@ -36,19 +36,20 @@ namespace Leadping.OpenApiClient.Appointments.BookedTimes
         /// <summary>
         /// Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.AppointmentInterval&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 401 status code</exception>
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 403 status code</exception>
+        /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 404 status code</exception>
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<global::Leadping.OpenApiClient.Appointments.BookedTimes.BookedTimesRequestBuilder.BookedTimesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Leadping.OpenApiClient.Models.AppointmentInterval>?> GetAsync(Action<RequestConfiguration<global::Leadping.OpenApiClient.Appointments.BookedTimes.BookedTimesRequestBuilder.BookedTimesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<global::Leadping.OpenApiClient.Appointments.BookedTimes.BookedTimesRequestBuilder.BookedTimesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Leadping.OpenApiClient.Models.AppointmentInterval>> GetAsync(Action<RequestConfiguration<global::Leadping.OpenApiClient.Appointments.BookedTimes.BookedTimesRequestBuilder.BookedTimesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -56,9 +57,11 @@ namespace Leadping.OpenApiClient.Appointments.BookedTimes
             {
                 { "401", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "403", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
+                { "404", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "429", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Leadping.OpenApiClient.Models.AppointmentInterval>(requestInfo, global::Leadping.OpenApiClient.Models.AppointmentInterval.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return collectionResult?.AsList();
         }
         /// <summary>
         /// Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
@@ -76,7 +79,7 @@ namespace Leadping.OpenApiClient.Appointments.BookedTimes
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/problem+json");
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
@@ -94,44 +97,35 @@ namespace Leadping.OpenApiClient.Appointments.BookedTimes
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BookedTimesRequestBuilderGetQueryParameters 
         {
+            /// <summary>The appointment to exclude when rescheduling.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("appointmentId")]
             public string? AppointmentId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("appointmentId")]
             public string AppointmentId { get; set; }
-            #pragma warning restore CS1591
 #endif
+            /// <summary>The lead identifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("leadId")]
             public string? LeadId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("leadId")]
             public string LeadId { get; set; }
-            #pragma warning restore CS1591
 #endif
+            /// <summary>The assignee whose schedule to check. Defaults to the lead assignee or current user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("ownerId")]
             public string? OwnerId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("ownerId")]
             public string OwnerId { get; set; }
-            #pragma warning restore CS1591
 #endif
         }
     }

@@ -25,7 +25,7 @@ namespace Leadping.OpenApiClient.Invitations
             get => new global::Leadping.OpenApiClient.Invitations.Decline.DeclineRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Leadping.OpenApiClient.invitations.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The invitation identifier.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Invitations.Item.InvitationsItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Invitations.Item.InvitationsItemRequestBuilder this[string position]
         {
@@ -96,7 +96,7 @@ namespace Leadping.OpenApiClient.Invitations
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
@@ -114,18 +114,15 @@ namespace Leadping.OpenApiClient.Invitations
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class InvitationsRequestBuilderGetQueryParameters 
         {
+            /// <summary>The optional invitation link token for the recipient.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("token")]
             public string? Token { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("token")]
             public string Token { get; set; }
-            #pragma warning restore CS1591
 #endif
         }
     }
