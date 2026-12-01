@@ -59,6 +59,8 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Whether the organization was formed less than 90 days ago.</summary>
         public bool? IsYoungerThan90 { get; set; }
+        /// <summary>Wallet balance in USD at or below which the organization receives a low-balance warning.</summary>
+        public double? LowBalanceWarningThreshold { get; set; }
         /// <summary>Destination status for delivered outbound messages.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -190,6 +192,7 @@ namespace Leadping.OpenApiClient.Models
                 { "duplicateLeadLookbackDays", n => { DuplicateLeadLookbackDays = n.GetIntValue(); } },
                 { "ein", n => { Ein = n.GetStringValue(); } },
                 { "isYoungerThan90", n => { IsYoungerThan90 = n.GetBoolValue(); } },
+                { "lowBalanceWarningThreshold", n => { LowBalanceWarningThreshold = n.GetDoubleValue(); } },
                 { "messagedLeadStatusId", n => { MessagedLeadStatusId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nextCallExcludedStatusIds", n => { NextCallExcludedStatusIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -221,6 +224,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteIntValue("duplicateLeadLookbackDays", DuplicateLeadLookbackDays);
             writer.WriteStringValue("ein", Ein);
             writer.WriteBoolValue("isYoungerThan90", IsYoungerThan90);
+            writer.WriteDoubleValue("lowBalanceWarningThreshold", LowBalanceWarningThreshold);
             writer.WriteStringValue("messagedLeadStatusId", MessagedLeadStatusId);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("nextCallExcludedStatusIds", NextCallExcludedStatusIds);

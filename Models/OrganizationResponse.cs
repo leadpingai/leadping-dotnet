@@ -153,6 +153,8 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Whether this record belongs to demo data.</summary>
         public bool? IsDemo { get; set; }
+        /// <summary>Wallet balance in USD at or below which the organization receives a low-balance warning.</summary>
+        public double? LowBalanceWarningThreshold { get; set; }
         /// <summary>Destination status for delivered outbound messages.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -319,6 +321,7 @@ namespace Leadping.OpenApiClient.Models
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
+                { "lowBalanceWarningThreshold", n => { LowBalanceWarningThreshold = n.GetDoubleValue(); } },
                 { "messagedLeadStatusId", n => { MessagedLeadStatusId = n.GetStringValue(); } },
                 { "modifiedAt", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -373,6 +376,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isDemo", IsDemo);
+            writer.WriteDoubleValue("lowBalanceWarningThreshold", LowBalanceWarningThreshold);
             writer.WriteStringValue("messagedLeadStatusId", MessagedLeadStatusId);
             writer.WriteDateTimeOffsetValue("modifiedAt", ModifiedAt);
             writer.WriteStringValue("name", Name);
