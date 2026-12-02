@@ -65,6 +65,16 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.ConversationResponse_currentLeadStatus CurrentLeadStatus { get; set; }
 #endif
+        /// <summary>Next scheduled change requiring fresh server eligibility for this live row.</summary>
+        public DateTimeOffset? EligibilityChangesAt { get; set; }
+        /// <summary>Call filters satisfied by this live row regardless of its winning priority action.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? EligibleCallActions { get; set; }
+#nullable restore
+#else
+        public UntypedNode EligibleCallActions { get; set; }
+#endif
         /// <summary>Email address used to resolve the lead&apos;s avatar when available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -181,6 +191,10 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.ConversationResponse_phoneNumber PhoneNumber { get; set; }
 #endif
+        /// <summary>The reason a conversation appears in the priority inbox.</summary>
+        public int? PriorityCallAction { get; set; }
+        /// <summary>The priorityCallAt property</summary>
+        public DateTimeOffset? PriorityCallAt { get; set; }
         /// <summary>The priorityLabel property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -244,6 +258,8 @@ namespace Leadping.OpenApiClient.Models
                 { "canTextNow", n => { CanTextNow = n.GetBoolValue(); } },
                 { "complianceStatus", n => { ComplianceStatus = n.GetStringValue(); } },
                 { "currentLeadStatus", n => { CurrentLeadStatus = n.GetObjectValue<global::Leadping.OpenApiClient.Models.ConversationResponse_currentLeadStatus>(global::Leadping.OpenApiClient.Models.ConversationResponse_currentLeadStatus.CreateFromDiscriminatorValue); } },
+                { "eligibilityChangesAt", n => { EligibilityChangesAt = n.GetDateTimeOffsetValue(); } },
+                { "eligibleCallActions", n => { EligibleCallActions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "eventVersion", n => { EventVersion = n.GetLongValue(); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
@@ -269,6 +285,8 @@ namespace Leadping.OpenApiClient.Models
                 { "nextStep", n => { NextStep = n.GetStringValue(); } },
                 { "outboundPhoneNumberOverrideId", n => { OutboundPhoneNumberOverrideId = n.GetStringValue(); } },
                 { "phoneNumber", n => { PhoneNumber = n.GetObjectValue<global::Leadping.OpenApiClient.Models.ConversationResponse_phoneNumber>(global::Leadping.OpenApiClient.Models.ConversationResponse_phoneNumber.CreateFromDiscriminatorValue); } },
+                { "priorityCallAction", n => { PriorityCallAction = n.GetIntValue(); } },
+                { "priorityCallAt", n => { PriorityCallAt = n.GetDateTimeOffsetValue(); } },
                 { "priorityLabel", n => { PriorityLabel = n.GetStringValue(); } },
                 { "priorityPreview", n => { PriorityPreview = n.GetStringValue(); } },
                 { "replyVersion", n => { ReplyVersion = n.GetLongValue(); } },
@@ -293,6 +311,8 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteBoolValue("canTextNow", CanTextNow);
             writer.WriteStringValue("complianceStatus", ComplianceStatus);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.ConversationResponse_currentLeadStatus>("currentLeadStatus", CurrentLeadStatus);
+            writer.WriteDateTimeOffsetValue("eligibilityChangesAt", EligibilityChangesAt);
+            writer.WriteObjectValue<UntypedNode>("eligibleCallActions", EligibleCallActions);
             writer.WriteStringValue("email", Email);
             writer.WriteLongValue("eventVersion", EventVersion);
             writer.WriteStringValue("firstName", FirstName);
@@ -318,6 +338,8 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("nextStep", NextStep);
             writer.WriteStringValue("outboundPhoneNumberOverrideId", OutboundPhoneNumberOverrideId);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.ConversationResponse_phoneNumber>("phoneNumber", PhoneNumber);
+            writer.WriteIntValue("priorityCallAction", PriorityCallAction);
+            writer.WriteDateTimeOffsetValue("priorityCallAt", PriorityCallAt);
             writer.WriteStringValue("priorityLabel", PriorityLabel);
             writer.WriteStringValue("priorityPreview", PriorityPreview);
             writer.WriteLongValue("replyVersion", ReplyVersion);

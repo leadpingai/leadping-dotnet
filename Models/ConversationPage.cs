@@ -23,6 +23,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string ContinuationToken { get; set; }
 #endif
+        /// <summary>Time until a scheduled eligibility change, excluding periodic score re-ranking.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EligibilityRefreshAfter { get; set; }
+#nullable restore
+#else
+        public string EligibilityRefreshAfter { get; set; }
+#endif
         /// <summary>The items property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,6 +41,14 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.</summary>
         public int? NeedsReplyCount { get; set; }
+        /// <summary>The authorized conversation IDs included in the capped reply count.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? NeedsReplyIds { get; set; }
+#nullable restore
+#else
+        public List<string> NeedsReplyIds { get; set; }
+#endif
         /// <summary>The pageSize property</summary>
         public int? PageSize { get; set; }
         /// <summary>Time remaining until a scheduled action or contact window could change this page, measured on the server.</summary>
@@ -79,8 +95,10 @@ namespace Leadping.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "continuationToken", n => { ContinuationToken = n.GetStringValue(); } },
+                { "eligibilityRefreshAfter", n => { EligibilityRefreshAfter = n.GetStringValue(); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.ConversationResponse>(global::Leadping.OpenApiClient.Models.ConversationResponse.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "needsReplyCount", n => { NeedsReplyCount = n.GetIntValue(); } },
+                { "needsReplyIds", n => { NeedsReplyIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "pageSize", n => { PageSize = n.GetIntValue(); } },
                 { "refreshAfter", n => { RefreshAfter = n.GetStringValue(); } },
                 { "selectedConversation", n => { SelectedConversation = n.GetObjectValue<global::Leadping.OpenApiClient.Models.ConversationPage_selectedConversation>(global::Leadping.OpenApiClient.Models.ConversationPage_selectedConversation.CreateFromDiscriminatorValue); } },
@@ -95,8 +113,10 @@ namespace Leadping.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("continuationToken", ContinuationToken);
+            writer.WriteStringValue("eligibilityRefreshAfter", EligibilityRefreshAfter);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.ConversationResponse>("items", Items);
             writer.WriteIntValue("needsReplyCount", NeedsReplyCount);
+            writer.WriteCollectionOfPrimitiveValues<string>("needsReplyIds", NeedsReplyIds);
             writer.WriteIntValue("pageSize", PageSize);
             writer.WriteStringValue("refreshAfter", RefreshAfter);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.ConversationPage_selectedConversation>("selectedConversation", SelectedConversation);
