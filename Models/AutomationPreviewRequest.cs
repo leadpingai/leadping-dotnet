@@ -23,6 +23,30 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.AutomationRequestSnapshot Automation { get; set; }
 #endif
+        /// <summary>The decisionActionId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DecisionActionId { get; set; }
+#nullable restore
+#else
+        public string DecisionActionId { get; set; }
+#endif
+        /// <summary>The exampleReply property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExampleReply { get; set; }
+#nullable restore
+#else
+        public string ExampleReply { get; set; }
+#endif
+        /// <summary>The previousMessage property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PreviousMessage { get; set; }
+#nullable restore
+#else
+        public string PreviousMessage { get; set; }
+#endif
         /// <summary>Automation trigger type that starts the workflow.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,6 +81,9 @@ namespace Leadping.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "automation", n => { Automation = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationRequestSnapshot>(global::Leadping.OpenApiClient.Models.AutomationRequestSnapshot.CreateFromDiscriminatorValue); } },
+                { "decisionActionId", n => { DecisionActionId = n.GetStringValue(); } },
+                { "exampleReply", n => { ExampleReply = n.GetStringValue(); } },
+                { "previousMessage", n => { PreviousMessage = n.GetStringValue(); } },
                 { "triggerType", n => { TriggerType = n.GetStringValue(); } },
             };
         }
@@ -68,6 +95,9 @@ namespace Leadping.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationRequestSnapshot>("automation", Automation);
+            writer.WriteStringValue("decisionActionId", DecisionActionId);
+            writer.WriteStringValue("exampleReply", ExampleReply);
+            writer.WriteStringValue("previousMessage", PreviousMessage);
             writer.WriteStringValue("triggerType", TriggerType);
             writer.WriteAdditionalData(AdditionalData);
         }

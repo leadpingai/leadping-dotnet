@@ -93,6 +93,14 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Number of processing attempts made for this workflow or delivery request.</summary>
         public int? ProcessingAttempts { get; set; }
+        /// <summary>The replyEventId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReplyEventId { get; set; }
+#nullable restore
+#else
+        public string ReplyEventId { get; set; }
+#endif
         /// <summary>Human-readable reason explaining why Leadping skipped this automation run.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -111,6 +119,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Status { get; set; }
 #endif
+        /// <summary>The stopOnReply property</summary>
+        public bool? StopOnReply { get; set; }
         /// <summary>Identifier of the trigger node selected when this run was queued.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -164,9 +174,11 @@ namespace Leadping.OpenApiClient.Models
                 { "leadId", n => { LeadId = n.GetStringValue(); } },
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
                 { "processingAttempts", n => { ProcessingAttempts = n.GetIntValue(); } },
+                { "replyEventId", n => { ReplyEventId = n.GetStringValue(); } },
                 { "skippedReason", n => { SkippedReason = n.GetStringValue(); } },
                 { "startedAt", n => { StartedAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
+                { "stopOnReply", n => { StopOnReply = n.GetBoolValue(); } },
                 { "triggerId", n => { TriggerId = n.GetStringValue(); } },
                 { "triggerType", n => { TriggerType = n.GetStringValue(); } },
             };
@@ -190,9 +202,11 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("leadId", LeadId);
             writer.WriteStringValue("organizationId", OrganizationId);
             writer.WriteIntValue("processingAttempts", ProcessingAttempts);
+            writer.WriteStringValue("replyEventId", ReplyEventId);
             writer.WriteStringValue("skippedReason", SkippedReason);
             writer.WriteDateTimeOffsetValue("startedAt", StartedAt);
             writer.WriteStringValue("status", Status);
+            writer.WriteBoolValue("stopOnReply", StopOnReply);
             writer.WriteStringValue("triggerId", TriggerId);
             writer.WriteStringValue("triggerType", TriggerType);
             writer.WriteAdditionalData(AdditionalData);

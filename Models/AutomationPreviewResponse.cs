@@ -39,6 +39,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.AutomationPreviewResponse_samplePayload SamplePayload { get; set; }
 #endif
+        /// <summary>The selectedConnectionId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SelectedConnectionId { get; set; }
+#nullable restore
+#else
+        public string SelectedConnectionId { get; set; }
+#endif
         /// <summary>Automation trigger type that starts the workflow.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -91,6 +99,7 @@ namespace Leadping.OpenApiClient.Models
                 { "actionResults", n => { ActionResults = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationPreviewActionResult>(global::Leadping.OpenApiClient.Models.AutomationPreviewActionResult.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conditionResults", n => { ConditionResults = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationPreviewConditionResult>(global::Leadping.OpenApiClient.Models.AutomationPreviewConditionResult.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "samplePayload", n => { SamplePayload = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationPreviewResponse_samplePayload>(global::Leadping.OpenApiClient.Models.AutomationPreviewResponse_samplePayload.CreateFromDiscriminatorValue); } },
+                { "selectedConnectionId", n => { SelectedConnectionId = n.GetStringValue(); } },
                 { "triggerType", n => { TriggerType = n.GetStringValue(); } },
                 { "validation", n => { Validation = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationValidationResult>(global::Leadping.OpenApiClient.Models.AutomationValidationResult.CreateFromDiscriminatorValue); } },
                 { "warnings", n => { Warnings = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -106,6 +115,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationPreviewActionResult>("actionResults", ActionResults);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationPreviewConditionResult>("conditionResults", ConditionResults);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationPreviewResponse_samplePayload>("samplePayload", SamplePayload);
+            writer.WriteStringValue("selectedConnectionId", SelectedConnectionId);
             writer.WriteStringValue("triggerType", TriggerType);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationValidationResult>("validation", Validation);
             writer.WriteCollectionOfPrimitiveValues<string>("warnings", Warnings);

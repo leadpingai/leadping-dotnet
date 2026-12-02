@@ -99,6 +99,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Scope { get; set; }
 #endif
+        /// <summary>Ends an enrolled lead’s run when an inbound SMS or MMS arrives.</summary>
+        public bool? StopOnReply { get; set; }
         /// <summary>Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -160,6 +162,7 @@ namespace Leadping.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
                 { "scope", n => { Scope = n.GetStringValue(); } },
+                { "stopOnReply", n => { StopOnReply = n.GetBoolValue(); } },
                 { "timeZoneId", n => { TimeZoneId = n.GetStringValue(); } },
                 { "triggers", n => { Triggers = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationTrigger>(global::Leadping.OpenApiClient.Models.AutomationTrigger.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "visibility", n => { Visibility = n.GetStringValue(); } },
@@ -184,6 +187,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("organizationId", OrganizationId);
             writer.WriteStringValue("scope", Scope);
+            writer.WriteBoolValue("stopOnReply", StopOnReply);
             writer.WriteStringValue("timeZoneId", TimeZoneId);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationTrigger>("triggers", Triggers);
             writer.WriteStringValue("visibility", Visibility);

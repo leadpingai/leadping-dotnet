@@ -113,6 +113,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string OrganizationId { get; set; }
 #endif
+        /// <summary>Inbound message that stopped the run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReplyEventId { get; set; }
+#nullable restore
+#else
+        public string ReplyEventId { get; set; }
+#endif
         /// <summary>Total number of retry records represented by this Leadping automation workflow run.</summary>
         public int? RetryCount { get; set; }
         /// <summary>Machine-readable code explaining why the workflow run or action was skipped.</summary>
@@ -211,6 +219,7 @@ namespace Leadping.OpenApiClient.Models
                 { "nextExecutionAt", n => { NextExecutionAt = n.GetDateTimeOffsetValue(); } },
                 { "nextRetryAt", n => { NextRetryAt = n.GetDateTimeOffsetValue(); } },
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
+                { "replyEventId", n => { ReplyEventId = n.GetStringValue(); } },
                 { "retryCount", n => { RetryCount = n.GetIntValue(); } },
                 { "skipReasonCode", n => { SkipReasonCode = n.GetStringValue(); } },
                 { "skipReasonDisplay", n => { SkipReasonDisplay = n.GetStringValue(); } },
@@ -248,6 +257,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("nextExecutionAt", NextExecutionAt);
             writer.WriteDateTimeOffsetValue("nextRetryAt", NextRetryAt);
             writer.WriteStringValue("organizationId", OrganizationId);
+            writer.WriteStringValue("replyEventId", ReplyEventId);
             writer.WriteIntValue("retryCount", RetryCount);
             writer.WriteStringValue("skipReasonCode", SkipReasonCode);
             writer.WriteStringValue("skipReasonDisplay", SkipReasonDisplay);

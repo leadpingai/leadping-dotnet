@@ -47,7 +47,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Indicates whether this automation configuration request is active and available in the Leadping API.</summary>
+        /// <summary>Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.</summary>
         public bool? Enabled { get; set; }
         /// <summary>Stable unique identifier of an existing resource to update; omit it when the API assigns an identifier during creation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -73,6 +73,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Scope { get; set; }
 #endif
+        /// <summary>Ends an enrolled lead’s run when an inbound SMS or MMS arrives.</summary>
+        public bool? StopOnReply { get; set; }
         /// <summary>Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization&apos;s time zone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -132,6 +134,7 @@ namespace Leadping.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "scope", n => { Scope = n.GetStringValue(); } },
+                { "stopOnReply", n => { StopOnReply = n.GetBoolValue(); } },
                 { "timeZoneId", n => { TimeZoneId = n.GetStringValue(); } },
                 { "triggers", n => { Triggers = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationTrigger>(global::Leadping.OpenApiClient.Models.AutomationTrigger.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "version", n => { Version = n.GetIntValue(); } },
@@ -153,6 +156,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("scope", Scope);
+            writer.WriteBoolValue("stopOnReply", StopOnReply);
             writer.WriteStringValue("timeZoneId", TimeZoneId);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationTrigger>("triggers", Triggers);
             writer.WriteIntValue("version", Version);

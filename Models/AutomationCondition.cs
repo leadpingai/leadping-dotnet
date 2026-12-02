@@ -33,6 +33,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Operator { get; set; }
 #endif
+        /// <summary>The priority property</summary>
+        public int? Priority { get; set; }
         /// <summary>Key-value settings that configure how this automation condition behaves.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -77,6 +79,7 @@ namespace Leadping.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isEnabled", n => { IsEnabled = n.GetBoolValue(); } },
                 { "operator", n => { Operator = n.GetStringValue(); } },
+                { "priority", n => { Priority = n.GetIntValue(); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationCondition_settings>(global::Leadping.OpenApiClient.Models.AutomationCondition_settings.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -91,6 +94,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isEnabled", IsEnabled);
             writer.WriteStringValue("operator", Operator);
+            writer.WriteIntValue("priority", Priority);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationCondition_settings>("settings", Settings);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);
