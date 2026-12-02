@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// UTC calendar usage budgets, settled spend, and pending usage reservations in USD.
+    /// Calendar usage budgets, settled spend, and pending usage reservations in USD.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SpendLimitsResponse : IAdditionalDataHolder, IParsable
@@ -23,9 +23,9 @@ namespace Leadping.OpenApiClient.Models
         public double? CallingUsed { get; set; }
         /// <summary>Daily usage budget in USD. Null means no daily limit; zero stops new paid usage.</summary>
         public double? DailyLimit { get; set; }
-        /// <summary>UTC timestamp when the next calendar day begins and daily spending resets.</summary>
+        /// <summary>UTC timestamp when the organization’s next local calendar day begins and daily spending resets.</summary>
         public DateTimeOffset? DailyResetsAt { get; set; }
-        /// <summary>Settled usage spending in USD for the current UTC calendar day.</summary>
+        /// <summary>Settled usage spending in USD for the organization’s current local calendar day.</summary>
         public double? DailySpent { get; set; }
         /// <summary>Monthly usage budget in USD. Null means no monthly limit; zero stops new paid usage.</summary>
         public double? MonthlyLimit { get; set; }
@@ -41,6 +41,16 @@ namespace Leadping.OpenApiClient.Models
         public global::Leadping.OpenApiClient.Models.SpendPeriod? TextingPeriod { get; set; }
         /// <summary>Settled texting charges this period plus pending texting reservations.</summary>
         public double? TextingUsed { get; set; }
+        /// <summary>The timeZoneId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TimeZoneId { get; set; }
+#nullable restore
+#else
+        public string TimeZoneId { get; set; }
+#endif
+        /// <summary>The weeklyResetsAt property</summary>
+        public DateTimeOffset? WeeklyResetsAt { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.SpendLimitsResponse"/> and sets the default values.
         /// </summary>
@@ -79,6 +89,8 @@ namespace Leadping.OpenApiClient.Models
                 { "textingLimit", n => { TextingLimit = n.GetDoubleValue(); } },
                 { "textingPeriod", n => { TextingPeriod = n.GetEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>(); } },
                 { "textingUsed", n => { TextingUsed = n.GetDoubleValue(); } },
+                { "timeZoneId", n => { TimeZoneId = n.GetStringValue(); } },
+                { "weeklyResetsAt", n => { WeeklyResetsAt = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -101,6 +113,8 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDoubleValue("textingLimit", TextingLimit);
             writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>("textingPeriod", TextingPeriod);
             writer.WriteDoubleValue("textingUsed", TextingUsed);
+            writer.WriteStringValue("timeZoneId", TimeZoneId);
+            writer.WriteDateTimeOffsetValue("weeklyResetsAt", WeeklyResetsAt);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

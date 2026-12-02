@@ -39,6 +39,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.AutomationRunRecord_automationLineage AutomationLineage { get; set; }
 #endif
+        /// <summary>The awaitingSmsReply property</summary>
+        public bool? AwaitingSmsReply { get; set; }
         /// <summary>UTC timestamp when processing completed for this automation run record.</summary>
         public DateTimeOffset? CompletedAt { get; set; }
         /// <summary>Results of condition nodes already visited by this run, preserved across waits and retries.</summary>
@@ -93,6 +95,14 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Number of processing attempts made for this workflow or delivery request.</summary>
         public int? ProcessingAttempts { get; set; }
+        /// <summary>The replyConversationId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReplyConversationId { get; set; }
+#nullable restore
+#else
+        public string ReplyConversationId { get; set; }
+#endif
         /// <summary>The replyEventId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -165,6 +175,7 @@ namespace Leadping.OpenApiClient.Models
                 { "actions", n => { Actions = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationActionRunRecord>(global::Leadping.OpenApiClient.Models.AutomationActionRunRecord.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "automationId", n => { AutomationId = n.GetStringValue(); } },
                 { "automationLineage", n => { AutomationLineage = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationRunRecord_automationLineage>(global::Leadping.OpenApiClient.Models.AutomationRunRecord_automationLineage.CreateFromDiscriminatorValue); } },
+                { "awaitingSmsReply", n => { AwaitingSmsReply = n.GetBoolValue(); } },
                 { "completedAt", n => { CompletedAt = n.GetDateTimeOffsetValue(); } },
                 { "conditionResults", n => { ConditionResults = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationRunRecord_conditionResults>(global::Leadping.OpenApiClient.Models.AutomationRunRecord_conditionResults.CreateFromDiscriminatorValue); } },
                 { "executionMode", n => { ExecutionMode = n.GetStringValue(); } },
@@ -174,6 +185,7 @@ namespace Leadping.OpenApiClient.Models
                 { "leadId", n => { LeadId = n.GetStringValue(); } },
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
                 { "processingAttempts", n => { ProcessingAttempts = n.GetIntValue(); } },
+                { "replyConversationId", n => { ReplyConversationId = n.GetStringValue(); } },
                 { "replyEventId", n => { ReplyEventId = n.GetStringValue(); } },
                 { "skippedReason", n => { SkippedReason = n.GetStringValue(); } },
                 { "startedAt", n => { StartedAt = n.GetDateTimeOffsetValue(); } },
@@ -193,6 +205,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationActionRunRecord>("actions", Actions);
             writer.WriteStringValue("automationId", AutomationId);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationRunRecord_automationLineage>("automationLineage", AutomationLineage);
+            writer.WriteBoolValue("awaitingSmsReply", AwaitingSmsReply);
             writer.WriteDateTimeOffsetValue("completedAt", CompletedAt);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationRunRecord_conditionResults>("conditionResults", ConditionResults);
             writer.WriteStringValue("executionMode", ExecutionMode);
@@ -202,6 +215,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("leadId", LeadId);
             writer.WriteStringValue("organizationId", OrganizationId);
             writer.WriteIntValue("processingAttempts", ProcessingAttempts);
+            writer.WriteStringValue("replyConversationId", ReplyConversationId);
             writer.WriteStringValue("replyEventId", ReplyEventId);
             writer.WriteStringValue("skippedReason", SkippedReason);
             writer.WriteDateTimeOffsetValue("startedAt", StartedAt);

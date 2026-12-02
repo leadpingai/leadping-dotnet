@@ -19,7 +19,7 @@ namespace Leadping.OpenApiClient.Models
         public double? CallingLimit { get; set; }
         /// <summary>Calendar period for an organization channel budget, in UTC.</summary>
         public global::Leadping.OpenApiClient.Models.SpendPeriod? CallingPeriod { get; set; }
-        /// <summary>Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.</summary>
+        /// <summary>Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.</summary>
         public double? DailyLimit { get; set; }
         /// <summary>Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.</summary>
         public double? MonthlyLimit { get; set; }

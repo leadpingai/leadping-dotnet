@@ -27,6 +27,8 @@ namespace Leadping.OpenApiClient.Models
         public DateTimeOffset? ArchivedAt { get; set; }
         /// <summary>Defines why a lead was removed from the active working pipeline.</summary>
         public int? ArchiveReason { get; set; }
+        /// <summary>The reason a conversation appears in the priority inbox.</summary>
+        public int? AssignedInboxAction { get; set; }
         /// <summary>The lead assignee used for inbox audience selection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,6 +105,8 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>The reason a conversation appears in the priority inbox.</summary>
         public int? InboxAction { get; set; }
+        /// <summary>The inboxActionAssignedAt property</summary>
+        public DateTimeOffset? InboxActionAssignedAt { get; set; }
         /// <summary>Customer reply time, due time, or request time explaining the action.</summary>
         public DateTimeOffset? InboxActionAt { get; set; }
         /// <summary>Indicates whether the Leadping conversation has been archived.</summary>
@@ -251,6 +255,7 @@ namespace Leadping.OpenApiClient.Models
                 { "activeOutboundPhoneNumberId", n => { ActiveOutboundPhoneNumberId = n.GetStringValue(); } },
                 { "archiveReason", n => { ArchiveReason = n.GetIntValue(); } },
                 { "archivedAt", n => { ArchivedAt = n.GetDateTimeOffsetValue(); } },
+                { "assignedInboxAction", n => { AssignedInboxAction = n.GetIntValue(); } },
                 { "assignedToUserId", n => { AssignedToUserId = n.GetStringValue(); } },
                 { "avatarUrl", n => { AvatarUrl = n.GetStringValue(); } },
                 { "callRetryAt", n => { CallRetryAt = n.GetDateTimeOffsetValue(); } },
@@ -265,6 +270,7 @@ namespace Leadping.OpenApiClient.Models
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "inboxAction", n => { InboxAction = n.GetIntValue(); } },
+                { "inboxActionAssignedAt", n => { InboxActionAssignedAt = n.GetDateTimeOffsetValue(); } },
                 { "inboxActionAt", n => { InboxActionAt = n.GetDateTimeOffsetValue(); } },
                 { "isArchived", n => { IsArchived = n.GetBoolValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
@@ -304,6 +310,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("activeOutboundPhoneNumberId", ActiveOutboundPhoneNumberId);
             writer.WriteDateTimeOffsetValue("archivedAt", ArchivedAt);
             writer.WriteIntValue("archiveReason", ArchiveReason);
+            writer.WriteIntValue("assignedInboxAction", AssignedInboxAction);
             writer.WriteStringValue("assignedToUserId", AssignedToUserId);
             writer.WriteStringValue("avatarUrl", AvatarUrl);
             writer.WriteDateTimeOffsetValue("callRetryAt", CallRetryAt);
@@ -318,6 +325,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteStringValue("id", Id);
             writer.WriteIntValue("inboxAction", InboxAction);
+            writer.WriteDateTimeOffsetValue("inboxActionAssignedAt", InboxActionAssignedAt);
             writer.WriteDateTimeOffsetValue("inboxActionAt", InboxActionAt);
             writer.WriteBoolValue("isArchived", IsArchived);
             writer.WriteBoolValue("isDemo", IsDemo);
