@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Metrics
         {
         }
         /// <summary>
-        /// Get daily execution metrics for an automation over the selected local dates.
+        /// Daily execution metrics grouped by date in the requested time zone.
         /// </summary>
         /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.AutomationMetricsDay&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -62,7 +62,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Metrics
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Get daily execution metrics for an automation over the selected local dates.
+        /// Daily execution metrics grouped by date in the requested time zone.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -90,7 +90,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Metrics
             return new global::Leadping.OpenApiClient.Automations.Item.Metrics.MetricsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get daily execution metrics for an automation over the selected local dates.
+        /// Daily execution metrics grouped by date in the requested time zone.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MetricsRequestBuilderGetQueryParameters 

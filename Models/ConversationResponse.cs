@@ -70,10 +70,10 @@ namespace Leadping.OpenApiClient.Models
         /// <summary>Call filters satisfied by this live row regardless of its winning priority action.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? EligibleCallActions { get; set; }
+        public List<int?>? EligibleCallActions { get; set; }
 #nullable restore
 #else
-        public UntypedNode EligibleCallActions { get; set; }
+        public List<int?> EligibleCallActions { get; set; }
 #endif
         /// <summary>Email address used to resolve the lead&apos;s avatar when available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -259,7 +259,7 @@ namespace Leadping.OpenApiClient.Models
                 { "complianceStatus", n => { ComplianceStatus = n.GetStringValue(); } },
                 { "currentLeadStatus", n => { CurrentLeadStatus = n.GetObjectValue<global::Leadping.OpenApiClient.Models.ConversationResponse_currentLeadStatus>(global::Leadping.OpenApiClient.Models.ConversationResponse_currentLeadStatus.CreateFromDiscriminatorValue); } },
                 { "eligibilityChangesAt", n => { EligibilityChangesAt = n.GetDateTimeOffsetValue(); } },
-                { "eligibleCallActions", n => { EligibleCallActions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "eligibleCallActions", n => { EligibleCallActions = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "eventVersion", n => { EventVersion = n.GetLongValue(); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
@@ -312,7 +312,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("complianceStatus", ComplianceStatus);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.ConversationResponse_currentLeadStatus>("currentLeadStatus", CurrentLeadStatus);
             writer.WriteDateTimeOffsetValue("eligibilityChangesAt", EligibilityChangesAt);
-            writer.WriteObjectValue<UntypedNode>("eligibleCallActions", EligibleCallActions);
+            writer.WriteCollectionOfPrimitiveValues<int?>("eligibleCallActions", EligibleCallActions);
             writer.WriteStringValue("email", Email);
             writer.WriteLongValue("eventVersion", EventVersion);
             writer.WriteStringValue("firstName", FirstName);
