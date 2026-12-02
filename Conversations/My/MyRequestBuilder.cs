@@ -22,7 +22,7 @@ namespace Leadping.OpenApiClient.Conversations.My
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MyRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/conversations/my{?archiveFilter*,contactable*,priority*,selectedConversationId*,textingAvailable*}", pathParameters)
+        public MyRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/conversations/my{?action*,archiveFilter*,contactable*,groupByAction*,priority*,selectedConversationId*,textingAvailable*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Leadping.OpenApiClient.Conversations.My
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MyRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/conversations/my{?archiveFilter*,contactable*,priority*,selectedConversationId*,textingAvailable*}", rawUrl)
+        public MyRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/conversations/my{?action*,archiveFilter*,contactable*,groupByAction*,priority*,selectedConversationId*,textingAvailable*}", rawUrl)
         {
         }
         /// <summary>
@@ -107,6 +107,16 @@ namespace Leadping.OpenApiClient.Conversations.My
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MyRequestBuilderPostQueryParameters 
         {
+            /// <summary>Restricts conversations to this evaluated inbox action.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("action")]
+            public string? Action { get; set; }
+#nullable restore
+#else
+            [QueryParameter("action")]
+            public string Action { get; set; }
+#endif
             /// <summary>Optional filter selecting active, archived, or all lead conversations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -120,6 +130,9 @@ namespace Leadping.OpenApiClient.Conversations.My
             /// <summary>Whether to include only conversations where calling is available.</summary>
             [QueryParameter("contactable")]
             public bool? Contactable { get; set; }
+            /// <summary>Groups the queue by inbox action before paging.</summary>
+            [QueryParameter("groupByAction")]
+            public bool? GroupByAction { get; set; }
             /// <summary>Orders the full filtered inbox by the next action before paging.</summary>
             [QueryParameter("priority")]
             public bool? Priority { get; set; }
