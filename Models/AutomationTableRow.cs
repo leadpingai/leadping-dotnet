@@ -23,6 +23,8 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether the caller can manage this automation&apos;s enrollments.</summary>
+        public bool? CanManageEnrollments { get; set; }
         /// <summary>Whether the current user can start this automation for a selected inbox lead.</summary>
         public bool? CanRunForLead { get; set; }
         /// <summary>Human-readable summary of the automation condition evaluation.</summary>
@@ -193,6 +195,7 @@ namespace Leadping.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "actionSummary", n => { ActionSummary = n.GetStringValue(); } },
+                { "canManageEnrollments", n => { CanManageEnrollments = n.GetBoolValue(); } },
                 { "canRunForLead", n => { CanRunForLead = n.GetBoolValue(); } },
                 { "conditionSummary", n => { ConditionSummary = n.GetStringValue(); } },
                 { "createdByUserId", n => { CreatedByUserId = n.GetStringValue(); } },
@@ -227,6 +230,7 @@ namespace Leadping.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("actionSummary", ActionSummary);
+            writer.WriteBoolValue("canManageEnrollments", CanManageEnrollments);
             writer.WriteBoolValue("canRunForLead", CanRunForLead);
             writer.WriteStringValue("conditionSummary", ConditionSummary);
             writer.WriteStringValue("createdByUserId", CreatedByUserId);
