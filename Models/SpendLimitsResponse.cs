@@ -27,6 +27,12 @@ namespace Leadping.OpenApiClient.Models
         public DateTimeOffset? DailyResetsAt { get; set; }
         /// <summary>Settled usage spending in USD for the organization’s current local calendar day.</summary>
         public double? DailySpent { get; set; }
+        /// <summary>Optional phone identity lookup budget in USD.</summary>
+        public double? IdentityLookupLimit { get; set; }
+        /// <summary>Calendar period for an organization channel budget, in UTC.</summary>
+        public global::Leadping.OpenApiClient.Models.SpendPeriod? IdentityLookupPeriod { get; set; }
+        /// <summary>Settled phone identity lookup charges this period plus pending lookup reservations.</summary>
+        public double? IdentityLookupUsed { get; set; }
         /// <summary>Monthly usage budget in USD. Null means no monthly limit; zero stops new paid usage.</summary>
         public double? MonthlyLimit { get; set; }
         /// <summary>UTC timestamp when the next calendar month begins and monthly spending resets.</summary>
@@ -82,6 +88,9 @@ namespace Leadping.OpenApiClient.Models
                 { "dailyLimit", n => { DailyLimit = n.GetDoubleValue(); } },
                 { "dailyResetsAt", n => { DailyResetsAt = n.GetDateTimeOffsetValue(); } },
                 { "dailySpent", n => { DailySpent = n.GetDoubleValue(); } },
+                { "identityLookupLimit", n => { IdentityLookupLimit = n.GetDoubleValue(); } },
+                { "identityLookupPeriod", n => { IdentityLookupPeriod = n.GetEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>(); } },
+                { "identityLookupUsed", n => { IdentityLookupUsed = n.GetDoubleValue(); } },
                 { "monthlyLimit", n => { MonthlyLimit = n.GetDoubleValue(); } },
                 { "monthlyResetsAt", n => { MonthlyResetsAt = n.GetDateTimeOffsetValue(); } },
                 { "monthlySpent", n => { MonthlySpent = n.GetDoubleValue(); } },
@@ -106,6 +115,9 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDoubleValue("dailyLimit", DailyLimit);
             writer.WriteDateTimeOffsetValue("dailyResetsAt", DailyResetsAt);
             writer.WriteDoubleValue("dailySpent", DailySpent);
+            writer.WriteDoubleValue("identityLookupLimit", IdentityLookupLimit);
+            writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>("identityLookupPeriod", IdentityLookupPeriod);
+            writer.WriteDoubleValue("identityLookupUsed", IdentityLookupUsed);
             writer.WriteDoubleValue("monthlyLimit", MonthlyLimit);
             writer.WriteDateTimeOffsetValue("monthlyResetsAt", MonthlyResetsAt);
             writer.WriteDoubleValue("monthlySpent", MonthlySpent);

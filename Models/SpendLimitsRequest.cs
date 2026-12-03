@@ -21,6 +21,10 @@ namespace Leadping.OpenApiClient.Models
         public global::Leadping.OpenApiClient.Models.SpendPeriod? CallingPeriod { get; set; }
         /// <summary>Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.</summary>
         public double? DailyLimit { get; set; }
+        /// <summary>Optional phone identity lookup budget in USD.</summary>
+        public double? IdentityLookupLimit { get; set; }
+        /// <summary>Calendar period for an organization channel budget, in UTC.</summary>
+        public global::Leadping.OpenApiClient.Models.SpendPeriod? IdentityLookupPeriod { get; set; }
         /// <summary>Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.</summary>
         public double? MonthlyLimit { get; set; }
         /// <summary>Optional texting budget in USD.</summary>
@@ -55,6 +59,8 @@ namespace Leadping.OpenApiClient.Models
                 { "callingLimit", n => { CallingLimit = n.GetDoubleValue(); } },
                 { "callingPeriod", n => { CallingPeriod = n.GetEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>(); } },
                 { "dailyLimit", n => { DailyLimit = n.GetDoubleValue(); } },
+                { "identityLookupLimit", n => { IdentityLookupLimit = n.GetDoubleValue(); } },
+                { "identityLookupPeriod", n => { IdentityLookupPeriod = n.GetEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>(); } },
                 { "monthlyLimit", n => { MonthlyLimit = n.GetDoubleValue(); } },
                 { "textingLimit", n => { TextingLimit = n.GetDoubleValue(); } },
                 { "textingPeriod", n => { TextingPeriod = n.GetEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>(); } },
@@ -70,6 +76,8 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDoubleValue("callingLimit", CallingLimit);
             writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>("callingPeriod", CallingPeriod);
             writer.WriteDoubleValue("dailyLimit", DailyLimit);
+            writer.WriteDoubleValue("identityLookupLimit", IdentityLookupLimit);
+            writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>("identityLookupPeriod", IdentityLookupPeriod);
             writer.WriteDoubleValue("monthlyLimit", MonthlyLimit);
             writer.WriteDoubleValue("textingLimit", TextingLimit);
             writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.SpendPeriod>("textingPeriod", TextingPeriod);

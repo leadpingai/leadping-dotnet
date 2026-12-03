@@ -191,6 +191,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>Whether automation initiated this event.</summary>
+        public bool? IsAutomated { get; set; }
         /// <summary>Whether the scheduled send is waiting for spending capacity to reset.</summary>
         public bool? IsBudgetDelayed { get; set; }
         /// <summary>Whether this record belongs to demo data.</summary>
@@ -380,6 +382,7 @@ namespace Leadping.OpenApiClient.Models
                 { "fromPhoneNumber", n => { FromPhoneNumber = n.GetStringValue(); } },
                 { "fromPhoneNumberId", n => { FromPhoneNumberId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "isAutomated", n => { IsAutomated = n.GetBoolValue(); } },
                 { "isBudgetDelayed", n => { IsBudgetDelayed = n.GetBoolValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
                 { "leadId", n => { LeadId = n.GetStringValue(); } },
@@ -446,6 +449,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("fromPhoneNumber", FromPhoneNumber);
             writer.WriteStringValue("fromPhoneNumberId", FromPhoneNumberId);
             writer.WriteStringValue("id", Id);
+            writer.WriteBoolValue("isAutomated", IsAutomated);
             writer.WriteBoolValue("isBudgetDelayed", IsBudgetDelayed);
             writer.WriteBoolValue("isDemo", IsDemo);
             writer.WriteStringValue("leadId", LeadId);
