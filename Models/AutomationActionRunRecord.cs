@@ -83,6 +83,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.AutomationActionRunRecord_smsDelivery SmsDelivery { get; set; }
 #endif
+        /// <summary>Last instant at which an SMS reply can resume this action.</summary>
+        public DateTimeOffset? SmsReplyDeadline { get; set; }
         /// <summary>UTC timestamp when processing started for this automation action run record.</summary>
         public DateTimeOffset? StartedAt { get; set; }
         /// <summary>Current lifecycle status for this automation action run record in the Leadping API.</summary>
@@ -131,6 +133,7 @@ namespace Leadping.OpenApiClient.Models
                 { "scheduledAt", n => { ScheduledAt = n.GetDateTimeOffsetValue(); } },
                 { "selectedConnectionId", n => { SelectedConnectionId = n.GetStringValue(); } },
                 { "smsDelivery", n => { SmsDelivery = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationActionRunRecord_smsDelivery>(global::Leadping.OpenApiClient.Models.AutomationActionRunRecord_smsDelivery.CreateFromDiscriminatorValue); } },
+                { "smsReplyDeadline", n => { SmsReplyDeadline = n.GetDateTimeOffsetValue(); } },
                 { "startedAt", n => { StartedAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
             };
@@ -155,6 +158,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("scheduledAt", ScheduledAt);
             writer.WriteStringValue("selectedConnectionId", SelectedConnectionId);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationActionRunRecord_smsDelivery>("smsDelivery", SmsDelivery);
+            writer.WriteDateTimeOffsetValue("smsReplyDeadline", SmsReplyDeadline);
             writer.WriteDateTimeOffsetValue("startedAt", StartedAt);
             writer.WriteStringValue("status", Status);
             writer.WriteAdditionalData(AdditionalData);
