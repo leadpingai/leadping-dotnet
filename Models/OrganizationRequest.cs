@@ -57,6 +57,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Ein { get; set; }
 #endif
+        /// <summary>Contact-address states excluded from new lead intake across this organization.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludedStates { get; set; }
+#nullable restore
+#else
+        public List<string> ExcludedStates { get; set; }
+#endif
         /// <summary>Whether the organization was formed less than 90 days ago.</summary>
         public bool? IsYoungerThan90 { get; set; }
         /// <summary>Wallet balance in USD at or below which the organization receives a low-balance warning.</summary>
@@ -191,6 +199,7 @@ namespace Leadping.OpenApiClient.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "duplicateLeadLookbackDays", n => { DuplicateLeadLookbackDays = n.GetIntValue(); } },
                 { "ein", n => { Ein = n.GetStringValue(); } },
+                { "excludedStates", n => { ExcludedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "isYoungerThan90", n => { IsYoungerThan90 = n.GetBoolValue(); } },
                 { "lowBalanceWarningThreshold", n => { LowBalanceWarningThreshold = n.GetDoubleValue(); } },
                 { "messagedLeadStatusId", n => { MessagedLeadStatusId = n.GetStringValue(); } },
@@ -223,6 +232,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("description", Description);
             writer.WriteIntValue("duplicateLeadLookbackDays", DuplicateLeadLookbackDays);
             writer.WriteStringValue("ein", Ein);
+            writer.WriteCollectionOfPrimitiveValues<string>("excludedStates", ExcludedStates);
             writer.WriteBoolValue("isYoungerThan90", IsYoungerThan90);
             writer.WriteDoubleValue("lowBalanceWarningThreshold", LowBalanceWarningThreshold);
             writer.WriteStringValue("messagedLeadStatusId", MessagedLeadStatusId);

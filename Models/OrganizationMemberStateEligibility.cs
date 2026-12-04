@@ -25,6 +25,14 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Whether all states are eligible, subject to organization and source restrictions.</summary>
         public bool? AllStates { get; set; }
+        /// <summary>Contact-address states this member cannot be assigned or contact, in either eligibility mode.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludedStates { get; set; }
+#nullable restore
+#else
+        public List<string> ExcludedStates { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.OrganizationMemberStateEligibility"/> and sets the default values.
         /// </summary>
@@ -52,6 +60,7 @@ namespace Leadping.OpenApiClient.Models
             {
                 { "allStates", n => { AllStates = n.GetBoolValue(); } },
                 { "allowedStates", n => { AllowedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "excludedStates", n => { ExcludedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -63,6 +72,7 @@ namespace Leadping.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("allowedStates", AllowedStates);
             writer.WriteBoolValue("allStates", AllStates);
+            writer.WriteCollectionOfPrimitiveValues<string>("excludedStates", ExcludedStates);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

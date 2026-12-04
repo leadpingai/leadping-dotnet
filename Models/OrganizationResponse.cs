@@ -143,6 +143,14 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Indicates whether this organization profile response is active and available in the Leadping API.</summary>
         public bool? Enabled { get; set; }
+        /// <summary>Contact-address states excluded from new lead intake across this organization.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludedStates { get; set; }
+#nullable restore
+#else
+        public List<string> ExcludedStates { get; set; }
+#endif
         /// <summary>Stable unique identifier of the resource.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -319,6 +327,7 @@ namespace Leadping.OpenApiClient.Models
                 { "ein", n => { Ein = n.GetStringValue(); } },
                 { "einDocument", n => { EinDocument = n.GetObjectValue<global::Leadping.OpenApiClient.Models.OrganizationResponse_einDocument>(global::Leadping.OpenApiClient.Models.OrganizationResponse_einDocument.CreateFromDiscriminatorValue); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "excludedStates", n => { ExcludedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
                 { "lowBalanceWarningThreshold", n => { LowBalanceWarningThreshold = n.GetDoubleValue(); } },
@@ -374,6 +383,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("ein", Ein);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.OrganizationResponse_einDocument>("einDocument", EinDocument);
             writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteCollectionOfPrimitiveValues<string>("excludedStates", ExcludedStates);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isDemo", IsDemo);
             writer.WriteDoubleValue("lowBalanceWarningThreshold", LowBalanceWarningThreshold);

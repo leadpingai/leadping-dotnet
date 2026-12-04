@@ -45,6 +45,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Description { get; set; }
 #endif
+        /// <summary>US contact-address states rejected during source intake.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludedStates { get; set; }
+#nullable restore
+#else
+        public List<string> ExcludedStates { get; set; }
+#endif
         /// <summary>Human-readable source name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,6 +96,7 @@ namespace Leadping.OpenApiClient.Models
                 { "defaultTagIds", n => { DefaultTagIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "defaultTagNames", n => { DefaultTagNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "excludedStates", n => { ExcludedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "normalizeIncomingData", n => { NormalizeIncomingData = n.GetBoolValue(); } },
                 { "requiresTrustedForm", n => { RequiresTrustedForm = n.GetBoolValue(); } },
@@ -106,6 +115,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("defaultTagIds", DefaultTagIds);
             writer.WriteCollectionOfPrimitiveValues<string>("defaultTagNames", DefaultTagNames);
             writer.WriteStringValue("description", Description);
+            writer.WriteCollectionOfPrimitiveValues<string>("excludedStates", ExcludedStates);
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("normalizeIncomingData", NormalizeIncomingData);
             writer.WriteBoolValue("requiresTrustedForm", RequiresTrustedForm);

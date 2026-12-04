@@ -79,6 +79,14 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Indicates whether this lead source response is active and available in the Leadping API.</summary>
         public bool? Enabled { get; set; }
+        /// <summary>US contact-address states rejected during source intake.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludedStates { get; set; }
+#nullable restore
+#else
+        public List<string> ExcludedStates { get; set; }
+#endif
         /// <summary>UTC timestamp when this source first delivered a lead to Leadping.</summary>
         public DateTimeOffset? FirstLeadReceivedAt { get; set; }
         /// <summary>Stable unique identifier of the resource.</summary>
@@ -120,6 +128,14 @@ namespace Leadping.OpenApiClient.Models
 #nullable restore
 #else
         public global::Leadping.OpenApiClient.Models.SourceResponse_organization Organization { get; set; }
+#endif
+        /// <summary>Read-only intake exclusions inherited from the organization that owns this source.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? OrganizationExcludedStates { get; set; }
+#nullable restore
+#else
+        public List<string> OrganizationExcludedStates { get; set; }
 #endif
         /// <summary>Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.</summary>
         public bool? RequiresTrustedForm { get; set; }
@@ -170,6 +186,7 @@ namespace Leadping.OpenApiClient.Models
                 { "defaultTags", n => { DefaultTags = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.TagSummary>(global::Leadping.OpenApiClient.Models.TagSummary.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "excludedStates", n => { ExcludedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "firstLeadReceivedAt", n => { FirstLeadReceivedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
@@ -179,6 +196,7 @@ namespace Leadping.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "normalizeIncomingData", n => { NormalizeIncomingData = n.GetBoolValue(); } },
                 { "organization", n => { Organization = n.GetObjectValue<global::Leadping.OpenApiClient.Models.SourceResponse_organization>(global::Leadping.OpenApiClient.Models.SourceResponse_organization.CreateFromDiscriminatorValue); } },
+                { "organizationExcludedStates", n => { OrganizationExcludedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "requiresTrustedForm", n => { RequiresTrustedForm = n.GetBoolValue(); } },
                 { "user", n => { User = n.GetObjectValue<global::Leadping.OpenApiClient.Models.SourceResponse_user>(global::Leadping.OpenApiClient.Models.SourceResponse_user.CreateFromDiscriminatorValue); } },
             };
@@ -204,6 +222,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.TagSummary>("defaultTags", DefaultTags);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteCollectionOfPrimitiveValues<string>("excludedStates", ExcludedStates);
             writer.WriteDateTimeOffsetValue("firstLeadReceivedAt", FirstLeadReceivedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isDemo", IsDemo);
@@ -213,6 +232,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("normalizeIncomingData", NormalizeIncomingData);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.SourceResponse_organization>("organization", Organization);
+            writer.WriteCollectionOfPrimitiveValues<string>("organizationExcludedStates", OrganizationExcludedStates);
             writer.WriteBoolValue("requiresTrustedForm", RequiresTrustedForm);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.SourceResponse_user>("user", User);
             writer.WriteAdditionalData(AdditionalData);
