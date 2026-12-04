@@ -27,6 +27,8 @@ namespace Leadping.OpenApiClient.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Whether the organization has a default billing payment method.</summary>
         public bool? HasPaymentMethod { get; set; }
+        /// <summary>Whether this organization has an assigned phone number.</summary>
+        public bool? HasPhoneNumbers { get; set; }
         /// <summary>Unique Leadping identifier for this organization switch option.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -97,6 +99,7 @@ namespace Leadping.OpenApiClient.Models
                 { "activationStatus", n => { ActivationStatus = n.GetEnumValue<global::Leadping.OpenApiClient.Models.OrganizationSwitchOption_activationStatus>(); } },
                 { "activationSummary", n => { ActivationSummary = n.GetStringValue(); } },
                 { "hasPaymentMethod", n => { HasPaymentMethod = n.GetBoolValue(); } },
+                { "hasPhoneNumbers", n => { HasPhoneNumbers = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isCurrent", n => { IsCurrent = n.GetBoolValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
@@ -121,6 +124,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.OrganizationSwitchOption_activationStatus>("activationStatus", ActivationStatus);
             writer.WriteStringValue("activationSummary", ActivationSummary);
             writer.WriteBoolValue("hasPaymentMethod", HasPaymentMethod);
+            writer.WriteBoolValue("hasPhoneNumbers", HasPhoneNumbers);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isCurrent", IsCurrent);
             writer.WriteBoolValue("isDemo", IsDemo);
