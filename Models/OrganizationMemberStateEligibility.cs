@@ -8,24 +8,14 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Defines the states an organization member can work; this is not verification of professional licensing.
+    /// Defines the contact-address states excluded for an organization member.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OrganizationMemberStateEligibility : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Allowed state abbreviations when all states is false. An empty list permits no states.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? AllowedStates { get; set; }
-#nullable restore
-#else
-        public List<string> AllowedStates { get; set; }
-#endif
-        /// <summary>Whether all states are eligible, subject to organization and source restrictions.</summary>
-        public bool? AllStates { get; set; }
-        /// <summary>Contact-address states this member cannot be assigned or contact, in either eligibility mode.</summary>
+        /// <summary>Members cannot be assigned or contact leads in these states. An empty list excludes no states.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ExcludedStates { get; set; }
@@ -58,8 +48,6 @@ namespace Leadping.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "allStates", n => { AllStates = n.GetBoolValue(); } },
-                { "allowedStates", n => { AllowedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "excludedStates", n => { ExcludedStates = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -70,8 +58,6 @@ namespace Leadping.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<string>("allowedStates", AllowedStates);
-            writer.WriteBoolValue("allStates", AllStates);
             writer.WriteCollectionOfPrimitiveValues<string>("excludedStates", ExcludedStates);
             writer.WriteAdditionalData(AdditionalData);
         }

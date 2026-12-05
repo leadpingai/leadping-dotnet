@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Defines the states an organization member can work; this is not verification of professional licensing.
+    /// Defines the contact-address states excluded for an organization member.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OrganizationMemberRequest_stateEligibility : global::Leadping.OpenApiClient.Models.OrganizationMemberStateEligibility, IParsable

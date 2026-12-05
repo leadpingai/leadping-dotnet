@@ -39,7 +39,7 @@ namespace Leadping.OpenApiClient.Models
         public DateTimeOffset? LicenseRenewalDate { get; set; }
         /// <summary>Identifies an organization member&apos;s access level and permission scope within Leadping.</summary>
         public global::Leadping.OpenApiClient.Models.OrganizationMemberRole? Role { get; set; }
-        /// <summary>Defines the states an organization member can work; this is not verification of professional licensing.</summary>
+        /// <summary>Defines the contact-address states excluded for an organization member.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Leadping.OpenApiClient.Models.OrganizationMemberStateEligibility? StateEligibility { get; set; }
