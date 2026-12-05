@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Leadping.OpenApiClient.Sms.Files;
 using Leadping.OpenApiClient.Sms.Item;
+using Leadping.OpenApiClient.Sms.Organizations;
 using Leadping.OpenApiClient.Sms.Send;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
@@ -21,6 +22,11 @@ namespace Leadping.OpenApiClient.Sms
         public global::Leadping.OpenApiClient.Sms.Files.FilesRequestBuilder Files
         {
             get => new global::Leadping.OpenApiClient.Sms.Files.FilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The organizations property</summary>
+        public global::Leadping.OpenApiClient.Sms.Organizations.OrganizationsRequestBuilder Organizations
+        {
+            get => new global::Leadping.OpenApiClient.Sms.Organizations.OrganizationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The send property</summary>
         public global::Leadping.OpenApiClient.Sms.Send.SendRequestBuilder Send
