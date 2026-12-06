@@ -177,6 +177,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public List<global::Leadping.OpenApiClient.Models.MessageMediaAttachment> Media { get; set; }
 #endif
+        /// <summary>Last persisted revision of this message.</summary>
+        public DateTimeOffset? ModifiedAt { get; set; }
         /// <summary>Organization summary connected to this SMS event table row.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -327,6 +329,7 @@ namespace Leadping.OpenApiClient.Models
                 { "lead", n => { Lead = n.GetObjectValue<global::Leadping.OpenApiClient.Models.IdNamePair>(global::Leadping.OpenApiClient.Models.IdNamePair.CreateFromDiscriminatorValue); } },
                 { "leadAvatarUrl", n => { LeadAvatarUrl = n.GetStringValue(); } },
                 { "media", n => { Media = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.MessageMediaAttachment>(global::Leadping.OpenApiClient.Models.MessageMediaAttachment.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "modifiedAt", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "organization", n => { Organization = n.GetStringValue(); } },
                 { "organizationName", n => { OrganizationName = n.GetStringValue(); } },
                 { "outboundPhoneNumberId", n => { OutboundPhoneNumberId = n.GetStringValue(); } },
@@ -382,6 +385,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.IdNamePair>("lead", Lead);
             writer.WriteStringValue("leadAvatarUrl", LeadAvatarUrl);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.MessageMediaAttachment>("media", Media);
+            writer.WriteDateTimeOffsetValue("modifiedAt", ModifiedAt);
             writer.WriteStringValue("organization", Organization);
             writer.WriteStringValue("organizationName", OrganizationName);
             writer.WriteStringValue("outboundPhoneNumberId", OutboundPhoneNumberId);

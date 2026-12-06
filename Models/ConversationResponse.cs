@@ -131,6 +131,14 @@ namespace Leadping.OpenApiClient.Models
         public bool? LastEventIsInternalNote { get; set; }
         /// <summary>UTC timestamp of the latest inbound customer activity.</summary>
         public DateTimeOffset? LastInboundAt { get; set; }
+        /// <summary>Identifier of the latest inbound activity when the source supplies one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LastInboundEventId { get; set; }
+#nullable restore
+#else
+        public string LastInboundEventId { get; set; }
+#endif
         /// <summary>Preview of the latest inbound customer activity, preserved across outbound updates.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -288,6 +296,7 @@ namespace Leadping.OpenApiClient.Models
                 { "lastEventAt", n => { LastEventAt = n.GetDateTimeOffsetValue(); } },
                 { "lastEventIsInternalNote", n => { LastEventIsInternalNote = n.GetBoolValue(); } },
                 { "lastInboundAt", n => { LastInboundAt = n.GetDateTimeOffsetValue(); } },
+                { "lastInboundEventId", n => { LastInboundEventId = n.GetStringValue(); } },
                 { "lastInboundSnippet", n => { LastInboundSnippet = n.GetStringValue(); } },
                 { "lastName", n => { LastName = n.GetStringValue(); } },
                 { "lastSnippet", n => { LastSnippet = n.GetStringValue(); } },
@@ -344,6 +353,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("lastEventAt", LastEventAt);
             writer.WriteBoolValue("lastEventIsInternalNote", LastEventIsInternalNote);
             writer.WriteDateTimeOffsetValue("lastInboundAt", LastInboundAt);
+            writer.WriteStringValue("lastInboundEventId", LastInboundEventId);
             writer.WriteStringValue("lastInboundSnippet", LastInboundSnippet);
             writer.WriteStringValue("lastName", LastName);
             writer.WriteStringValue("lastSnippet", LastSnippet);
