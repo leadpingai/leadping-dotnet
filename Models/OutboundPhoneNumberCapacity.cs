@@ -15,6 +15,8 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Time at which the sender&apos;s usage and next slots were evaluated.</summary>
+        public DateTimeOffset? CalculatedAt { get; set; }
         /// <summary>Indicates whether Leadping successfully calculated capacity for this phone number.</summary>
         public bool? CapacityAvailable { get; set; }
         /// <summary>Human-readable reason for the current phone-number health state.</summary>
@@ -132,6 +134,7 @@ namespace Leadping.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "calculatedAt", n => { CalculatedAt = n.GetDateTimeOffsetValue(); } },
                 { "capacityAvailable", n => { CapacityAvailable = n.GetBoolValue(); } },
                 { "healthReason", n => { HealthReason = n.GetStringValue(); } },
                 { "healthStatus", n => { HealthStatus = n.GetEnumValue<global::Leadping.OpenApiClient.Models.PhoneNumberOutboundHealthStatus>(); } },
@@ -178,6 +181,7 @@ namespace Leadping.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDateTimeOffsetValue("calculatedAt", CalculatedAt);
             writer.WriteBoolValue("capacityAvailable", CapacityAvailable);
             writer.WriteStringValue("healthReason", HealthReason);
             writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.PhoneNumberOutboundHealthStatus>("healthStatus", HealthStatus);
