@@ -23,6 +23,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>Follow this connection only when the source step&apos;s reply window expires.</summary>
+        public bool? OnTimeout { get; set; }
         /// <summary>Graph node identifier where the connection begins.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,6 +69,7 @@ namespace Leadping.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "onTimeout", n => { OnTimeout = n.GetBoolValue(); } },
                 { "sourceNodeId", n => { SourceNodeId = n.GetStringValue(); } },
                 { "targetNodeId", n => { TargetNodeId = n.GetStringValue(); } },
                 { "weight", n => { Weight = n.GetIntValue(); } },
@@ -80,6 +83,7 @@ namespace Leadping.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
+            writer.WriteBoolValue("onTimeout", OnTimeout);
             writer.WriteStringValue("sourceNodeId", SourceNodeId);
             writer.WriteStringValue("targetNodeId", TargetNodeId);
             writer.WriteIntValue("weight", Weight);

@@ -55,6 +55,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string RecipientIdentifier { get; set; }
 #endif
+        /// <summary>The specific suppression entry selected for administrative release.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SuppressionEntryId { get; set; }
+#nullable restore
+#else
+        public string SuppressionEntryId { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.SuppressionEntryRequest"/> and sets the default values.
         /// </summary>
@@ -85,6 +93,7 @@ namespace Leadping.OpenApiClient.Models
                 { "phoneNumber", n => { PhoneNumber = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "recipientIdentifier", n => { RecipientIdentifier = n.GetStringValue(); } },
+                { "suppressionEntryId", n => { SuppressionEntryId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -99,6 +108,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("phoneNumber", PhoneNumber);
             writer.WriteStringValue("reason", Reason);
             writer.WriteStringValue("recipientIdentifier", RecipientIdentifier);
+            writer.WriteStringValue("suppressionEntryId", SuppressionEntryId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

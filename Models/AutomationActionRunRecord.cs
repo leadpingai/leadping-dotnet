@@ -65,6 +65,8 @@ namespace Leadping.OpenApiClient.Models
         public int? Order { get; set; }
         /// <summary>Number of processing attempts made for this workflow or delivery request.</summary>
         public int? ProcessingAttempts { get; set; }
+        /// <summary>The replyTimedOut property</summary>
+        public bool? ReplyTimedOut { get; set; }
         /// <summary>UTC timestamp when this automation action run record was scheduled.</summary>
         public DateTimeOffset? ScheduledAt { get; set; }
         /// <summary>Connection selected by a control-flow action such as a weighted random split.</summary>
@@ -130,6 +132,7 @@ namespace Leadping.OpenApiClient.Models
                 { "nextRetryAt", n => { NextRetryAt = n.GetDateTimeOffsetValue(); } },
                 { "order", n => { Order = n.GetIntValue(); } },
                 { "processingAttempts", n => { ProcessingAttempts = n.GetIntValue(); } },
+                { "replyTimedOut", n => { ReplyTimedOut = n.GetBoolValue(); } },
                 { "scheduledAt", n => { ScheduledAt = n.GetDateTimeOffsetValue(); } },
                 { "selectedConnectionId", n => { SelectedConnectionId = n.GetStringValue(); } },
                 { "smsDelivery", n => { SmsDelivery = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationActionRunRecord_smsDelivery>(global::Leadping.OpenApiClient.Models.AutomationActionRunRecord_smsDelivery.CreateFromDiscriminatorValue); } },
@@ -155,6 +158,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("nextRetryAt", NextRetryAt);
             writer.WriteIntValue("order", Order);
             writer.WriteIntValue("processingAttempts", ProcessingAttempts);
+            writer.WriteBoolValue("replyTimedOut", ReplyTimedOut);
             writer.WriteDateTimeOffsetValue("scheduledAt", ScheduledAt);
             writer.WriteStringValue("selectedConnectionId", SelectedConnectionId);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationActionRunRecord_smsDelivery>("smsDelivery", SmsDelivery);

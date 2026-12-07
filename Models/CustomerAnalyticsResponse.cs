@@ -91,6 +91,22 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.CustomerResponseMetrics ResponseMetrics { get; set; }
 #endif
+        /// <summary>Lead intake and conversions for each configured source.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Leadping.OpenApiClient.Models.SourceMetricsRow>? SourceMetrics { get; set; }
+#nullable restore
+#else
+        public List<global::Leadping.OpenApiClient.Models.SourceMetricsRow> SourceMetrics { get; set; }
+#endif
+        /// <summary>Name of the source when the report covers a single source.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SourceName { get; set; }
+#nullable restore
+#else
+        public string SourceName { get; set; }
+#endif
         /// <summary>Summarizes an organization&apos;s primary lead, response, communication, and conversion KPIs for the selected period.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -135,6 +151,8 @@ namespace Leadping.OpenApiClient.Models
                 { "needsAttention", n => { NeedsAttention = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.CustomerNeedsAttentionItem>(global::Leadping.OpenApiClient.Models.CustomerNeedsAttentionItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "range", n => { Range = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AnalyticsDateRange>(global::Leadping.OpenApiClient.Models.AnalyticsDateRange.CreateFromDiscriminatorValue); } },
                 { "responseMetrics", n => { ResponseMetrics = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerResponseMetrics>(global::Leadping.OpenApiClient.Models.CustomerResponseMetrics.CreateFromDiscriminatorValue); } },
+                { "sourceMetrics", n => { SourceMetrics = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.SourceMetricsRow>(global::Leadping.OpenApiClient.Models.SourceMetricsRow.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "sourceName", n => { SourceName = n.GetStringValue(); } },
                 { "summary", n => { Summary = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerAnalyticsSummary>(global::Leadping.OpenApiClient.Models.CustomerAnalyticsSummary.CreateFromDiscriminatorValue); } },
             };
         }
@@ -156,6 +174,8 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.CustomerNeedsAttentionItem>("needsAttention", NeedsAttention);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AnalyticsDateRange>("range", Range);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerResponseMetrics>("responseMetrics", ResponseMetrics);
+            writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.SourceMetricsRow>("sourceMetrics", SourceMetrics);
+            writer.WriteStringValue("sourceName", SourceName);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerAnalyticsSummary>("summary", Summary);
             writer.WriteAdditionalData(AdditionalData);
         }
