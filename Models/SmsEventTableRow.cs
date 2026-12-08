@@ -161,7 +161,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.IdNamePair Lead { get; set; }
 #endif
-        /// <summary>The leadAvatarUrl property</summary>
+        /// <summary>Lead avatar URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadAvatarUrl { get; set; }

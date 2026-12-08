@@ -16,13 +16,13 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The date property</summary>
+        /// <summary>Date.</summary>
         public Date? Date { get; set; }
-        /// <summary>The measuredRuns property</summary>
+        /// <summary>Measured runs.</summary>
         public int? MeasuredRuns { get; set; }
-        /// <summary>The runs property</summary>
+        /// <summary>Runs.</summary>
         public int? Runs { get; set; }
-        /// <summary>The totalSeconds property</summary>
+        /// <summary>Total seconds.</summary>
         public double? TotalSeconds { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.AutomationMetricsDay"/> and sets the default values.

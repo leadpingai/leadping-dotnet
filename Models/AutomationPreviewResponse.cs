@@ -39,7 +39,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.AutomationPreviewResponse_samplePayload SamplePayload { get; set; }
 #endif
-        /// <summary>The selectedConnectionId property</summary>
+        /// <summary>Identifier of the selected connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SelectedConnectionId { get; set; }

@@ -15,13 +15,13 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The converted property</summary>
+        /// <summary>Converted.</summary>
         public int? Converted { get; set; }
-        /// <summary>The errors property</summary>
+        /// <summary>Errors.</summary>
         public int? Errors { get; set; }
-        /// <summary>The leads property</summary>
+        /// <summary>Leads.</summary>
         public int? Leads { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Name for the lead metrics row.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -37,7 +37,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes Outcomes { get; set; }
 #endif
-        /// <summary>The sourceId property</summary>
+        /// <summary>Identifier of the source.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceId { get; set; }

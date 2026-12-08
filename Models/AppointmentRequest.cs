@@ -15,7 +15,7 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The assignedToUserId property</summary>
+        /// <summary>Identifier of the assigned to user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignedToUserId { get; set; }
@@ -25,11 +25,11 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Reuse this identifier when retrying the same booking. It applies only to creation.</summary>
         public Guid? CreationId { get; set; }
-        /// <summary>The endAt property</summary>
+        /// <summary>Timestamp for end on the appointment.</summary>
         public DateTimeOffset? EndAt { get; set; }
-        /// <summary>The expectedRevision property</summary>
+        /// <summary>Revision the caller expects when applying this change.</summary>
         public long? ExpectedRevision { get; set; }
-        /// <summary>The leadId property</summary>
+        /// <summary>Identifier of the lead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadId { get; set; }
@@ -37,7 +37,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string LeadId { get; set; }
 #endif
-        /// <summary>The notes property</summary>
+        /// <summary>Notes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Notes { get; set; }
@@ -45,9 +45,9 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Notes { get; set; }
 #endif
-        /// <summary>The startAt property</summary>
+        /// <summary>Timestamp for start on the appointment.</summary>
         public DateTimeOffset? StartAt { get; set; }
-        /// <summary>The timeZoneId property</summary>
+        /// <summary>Time zone identifier used to interpret local times.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TimeZoneId { get; set; }
@@ -55,7 +55,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string TimeZoneId { get; set; }
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Title for the appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }

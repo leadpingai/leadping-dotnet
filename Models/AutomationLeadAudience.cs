@@ -15,7 +15,7 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The assignedToUserId property</summary>
+        /// <summary>Identifier of the assigned to user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignedToUserId { get; set; }
@@ -23,11 +23,11 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AssignedToUserId { get; set; }
 #endif
-        /// <summary>The count property</summary>
+        /// <summary>Count.</summary>
         public int? Count { get; set; }
-        /// <summary>The includeDemo property</summary>
+        /// <summary>Whether to include demo.</summary>
         public bool? IncludeDemo { get; set; }
-        /// <summary>The organizationId property</summary>
+        /// <summary>Identifier of the organization.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OrganizationId { get; set; }
@@ -35,7 +35,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string OrganizationId { get; set; }
 #endif
-        /// <summary>The selectedAt property</summary>
+        /// <summary>Timestamp for selected on the automation lead audience.</summary>
         public DateTimeOffset? SelectedAt { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.AutomationLeadAudience"/> and sets the default values.

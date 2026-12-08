@@ -47,7 +47,7 @@ namespace Leadping.OpenApiClient.Models
         public global::Leadping.OpenApiClient.Models.SpendPeriod? TextingPeriod { get; set; }
         /// <summary>Settled texting charges this period plus pending texting reservations.</summary>
         public double? TextingUsed { get; set; }
-        /// <summary>The timeZoneId property</summary>
+        /// <summary>Time zone identifier used to interpret local times.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TimeZoneId { get; set; }
@@ -55,7 +55,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string TimeZoneId { get; set; }
 #endif
-        /// <summary>The weeklyResetsAt property</summary>
+        /// <summary>Timestamp for weekly resets on the spend limits.</summary>
         public DateTimeOffset? WeeklyResetsAt { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.SpendLimitsResponse"/> and sets the default values.

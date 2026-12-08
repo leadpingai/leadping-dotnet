@@ -39,7 +39,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.AutomationRunRecord_automationLineage AutomationLineage { get; set; }
 #endif
-        /// <summary>The awaitingSmsReply property</summary>
+        /// <summary>Indicates awaiting SMS reply for the automation run record.</summary>
         public bool? AwaitingSmsReply { get; set; }
         /// <summary>UTC timestamp when processing completed for this automation run record.</summary>
         public DateTimeOffset? CompletedAt { get; set; }
@@ -95,7 +95,7 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Number of processing attempts made for this workflow or delivery request.</summary>
         public int? ProcessingAttempts { get; set; }
-        /// <summary>The replyConversationId property</summary>
+        /// <summary>Identifier of the reply conversation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ReplyConversationId { get; set; }
@@ -103,7 +103,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string ReplyConversationId { get; set; }
 #endif
-        /// <summary>The replyEventId property</summary>
+        /// <summary>Identifier of the reply event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ReplyEventId { get; set; }
@@ -129,7 +129,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Status { get; set; }
 #endif
-        /// <summary>The stopOnReply property</summary>
+        /// <summary>Indicates stop on reply for the automation run record.</summary>
         public bool? StopOnReply { get; set; }
         /// <summary>Identifier of the trigger node selected when this run was queued.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

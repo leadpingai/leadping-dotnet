@@ -13,7 +13,7 @@ namespace Leadping.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AppointmentActivity : IAdditionalDataHolder, IParsable
     {
-        /// <summary>The actorId property</summary>
+        /// <summary>Identifier of the actor.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ActorId { get; set; }
@@ -21,7 +21,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string ActorId { get; set; }
 #endif
-        /// <summary>The actorName property</summary>
+        /// <summary>Actor name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ActorName { get; set; }
@@ -31,7 +31,7 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The assignedToName property</summary>
+        /// <summary>Assigned to name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignedToName { get; set; }
@@ -39,11 +39,11 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AssignedToName { get; set; }
 #endif
-        /// <summary>The at property</summary>
+        /// <summary>Timestamp for on the appointment activity.</summary>
         public DateTimeOffset? At { get; set; }
-        /// <summary>The endAt property</summary>
+        /// <summary>Timestamp for end on the appointment activity.</summary>
         public DateTimeOffset? EndAt { get; set; }
-        /// <summary>The notes property</summary>
+        /// <summary>Notes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Notes { get; set; }
@@ -51,13 +51,13 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Notes { get; set; }
 #endif
-        /// <summary>The reminderAt property</summary>
+        /// <summary>Timestamp for reminder on the appointment activity.</summary>
         public DateTimeOffset? ReminderAt { get; set; }
-        /// <summary>The revision property</summary>
+        /// <summary>Revision.</summary>
         public long? Revision { get; set; }
-        /// <summary>The startAt property</summary>
+        /// <summary>Timestamp for start on the appointment activity.</summary>
         public DateTimeOffset? StartAt { get; set; }
-        /// <summary>The title property</summary>
+        /// <summary>Title for the appointment activity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }
@@ -65,7 +65,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Title { get; set; }
 #endif
-        /// <summary>The type property</summary>
+        /// <summary>Type for the appointment activity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get; set; }

@@ -15,7 +15,7 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The assignedToName property</summary>
+        /// <summary>Assigned to name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignedToName { get; set; }
@@ -23,7 +23,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AssignedToName { get; set; }
 #endif
-        /// <summary>The assignedToUserId property</summary>
+        /// <summary>Identifier of the assigned to user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignedToUserId { get; set; }
@@ -31,13 +31,13 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AssignedToUserId { get; set; }
 #endif
-        /// <summary>The createdAt property</summary>
+        /// <summary>When the appointment was created.</summary>
         public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>The dismissedAt property</summary>
+        /// <summary>Timestamp for dismissed on the appointment.</summary>
         public DateTimeOffset? DismissedAt { get; set; }
-        /// <summary>The endAt property</summary>
+        /// <summary>Timestamp for end on the appointment.</summary>
         public DateTimeOffset? EndAt { get; set; }
-        /// <summary>The history property</summary>
+        /// <summary>History.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Leadping.OpenApiClient.Models.AppointmentActivity>? History { get; set; }
@@ -45,7 +45,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public List<global::Leadping.OpenApiClient.Models.AppointmentActivity> History { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Identifier for the appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -55,7 +55,7 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>The isDemo property</summary>
         public bool? IsDemo { get; set; }
-        /// <summary>The leadAvatarUrl property</summary>
+        /// <summary>Lead avatar URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadAvatarUrl { get; set; }
@@ -63,7 +63,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string LeadAvatarUrl { get; set; }
 #endif
-        /// <summary>The leadEmail property</summary>
+        /// <summary>Lead email.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadEmail { get; set; }
@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string LeadEmail { get; set; }
 #endif
-        /// <summary>The leadFirstName property</summary>
+        /// <summary>Lead first name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadFirstName { get; set; }
@@ -79,7 +79,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string LeadFirstName { get; set; }
 #endif
-        /// <summary>The leadId property</summary>
+        /// <summary>Identifier of the lead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadId { get; set; }
@@ -87,7 +87,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string LeadId { get; set; }
 #endif
-        /// <summary>The leadLastName property</summary>
+        /// <summary>Lead last name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadLastName { get; set; }
@@ -95,7 +95,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string LeadLastName { get; set; }
 #endif
-        /// <summary>The leadName property</summary>
+        /// <summary>Lead name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadName { get; set; }
@@ -103,9 +103,9 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string LeadName { get; set; }
 #endif
-        /// <summary>The modifiedAt property</summary>
+        /// <summary>When the appointment was modified.</summary>
         public DateTimeOffset? ModifiedAt { get; set; }
-        /// <summary>The notes property</summary>
+        /// <summary>Notes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Notes { get; set; }
@@ -113,7 +113,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Notes { get; set; }
 #endif
-        /// <summary>The organizationId property</summary>
+        /// <summary>Identifier of the organization.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OrganizationId { get; set; }
@@ -121,7 +121,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string OrganizationId { get; set; }
 #endif
-        /// <summary>The organizationName property</summary>
+        /// <summary>Organization name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OrganizationName { get; set; }
@@ -129,13 +129,13 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string OrganizationName { get; set; }
 #endif
-        /// <summary>The reminderAt property</summary>
+        /// <summary>Timestamp for reminder on the appointment.</summary>
         public DateTimeOffset? ReminderAt { get; set; }
-        /// <summary>The revision property</summary>
+        /// <summary>Revision.</summary>
         public long? Revision { get; set; }
-        /// <summary>The startAt property</summary>
+        /// <summary>Timestamp for start on the appointment.</summary>
         public DateTimeOffset? StartAt { get; set; }
-        /// <summary>The status property</summary>
+        /// <summary>Status for the appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get; set; }
@@ -143,7 +143,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Status { get; set; }
 #endif
-        /// <summary>The timeZoneId property</summary>
+        /// <summary>Time zone identifier used to interpret local times.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TimeZoneId { get; set; }
@@ -151,7 +151,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string TimeZoneId { get; set; }
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Title for the appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }

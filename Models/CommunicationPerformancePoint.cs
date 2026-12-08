@@ -15,23 +15,23 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The answeredCalls property</summary>
+        /// <summary>Answered calls.</summary>
         public int? AnsweredCalls { get; set; }
-        /// <summary>The automatedOptOuts property</summary>
+        /// <summary>Automated opt outs.</summary>
         public int? AutomatedOptOuts { get; set; }
-        /// <summary>The averageCallSeconds property</summary>
+        /// <summary>Average call seconds.</summary>
         public double? AverageCallSeconds { get; set; }
-        /// <summary>The averageResponseSeconds property</summary>
+        /// <summary>Average response seconds.</summary>
         public double? AverageResponseSeconds { get; set; }
-        /// <summary>The optedOutLeads property</summary>
+        /// <summary>Opted out leads.</summary>
         public int? OptedOutLeads { get; set; }
-        /// <summary>The optOutPercent property</summary>
+        /// <summary>Opt out percent.</summary>
         public double? OptOutPercent { get; set; }
-        /// <summary>The replies property</summary>
+        /// <summary>Replies.</summary>
         public int? Replies { get; set; }
-        /// <summary>The startAt property</summary>
+        /// <summary>Timestamp for start on the communication performance point.</summary>
         public DateTimeOffset? StartAt { get; set; }
-        /// <summary>The textedLeads property</summary>
+        /// <summary>Texted leads.</summary>
         public int? TextedLeads { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.CommunicationPerformancePoint"/> and sets the default values.

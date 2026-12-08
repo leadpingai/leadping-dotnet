@@ -14,7 +14,7 @@ namespace Leadping.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UserNotificationPreferences : IAdditionalDataHolder, IParsable
     {
-        /// <summary>The accountSmsAlertsEnabled property</summary>
+        /// <summary>Indicates account SMS alerts enabled for the user notification preferences.</summary>
         public bool? AccountSmsAlertsEnabled { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }

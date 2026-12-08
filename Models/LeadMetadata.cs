@@ -129,7 +129,7 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Server-issued timestamp for successful Leadping Consent evidence and recipient validation.</summary>
         public DateTimeOffset? LeadpingConsentCheckedAt { get; set; }
-        /// <summary>The marketId property</summary>
+        /// <summary>Identifier of the market.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MarketId { get; set; }
@@ -137,7 +137,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string MarketId { get; set; }
 #endif
-        /// <summary>The marketIntakeId property</summary>
+        /// <summary>Identifier of the market intake.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MarketIntakeId { get; set; }
@@ -145,7 +145,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string MarketIntakeId { get; set; }
 #endif
-        /// <summary>The marketName property</summary>
+        /// <summary>Market name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MarketName { get; set; }
@@ -153,7 +153,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string MarketName { get; set; }
 #endif
-        /// <summary>The marketPoolId property</summary>
+        /// <summary>Identifier of the market pool.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MarketPoolId { get; set; }
@@ -161,7 +161,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string MarketPoolId { get; set; }
 #endif
-        /// <summary>The marketPoolName property</summary>
+        /// <summary>Market pool name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MarketPoolName { get; set; }

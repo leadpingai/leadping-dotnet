@@ -23,7 +23,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.CommunicationPerformancePoint Total { get; set; }
 #endif
-        /// <summary>The trend property</summary>
+        /// <summary>Trend.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Leadping.OpenApiClient.Models.CommunicationPerformancePoint>? Trend { get; set; }

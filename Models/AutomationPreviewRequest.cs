@@ -23,7 +23,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.AutomationRequestSnapshot Automation { get; set; }
 #endif
-        /// <summary>The decisionActionId property</summary>
+        /// <summary>Identifier of the decision action.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DecisionActionId { get; set; }
@@ -31,7 +31,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string DecisionActionId { get; set; }
 #endif
-        /// <summary>The exampleReply property</summary>
+        /// <summary>Example reply.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ExampleReply { get; set; }
@@ -39,7 +39,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string ExampleReply { get; set; }
 #endif
-        /// <summary>The previousMessage property</summary>
+        /// <summary>Previous message.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PreviousMessage { get; set; }

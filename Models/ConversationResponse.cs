@@ -113,7 +113,7 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>The reason a conversation appears in the priority inbox.</summary>
         public int? InboxAction { get; set; }
-        /// <summary>The inboxActionAssignedAt property</summary>
+        /// <summary>Timestamp for inbox action assigned on the conversation.</summary>
         public DateTimeOffset? InboxActionAssignedAt { get; set; }
         /// <summary>Customer reply time, due time, or request time explaining the action.</summary>
         public DateTimeOffset? InboxActionAt { get; set; }
@@ -123,7 +123,7 @@ namespace Leadping.OpenApiClient.Models
         public bool? IsDemo { get; set; }
         /// <summary>Indicates whether the current user has unread activity in the conversation.</summary>
         public bool? IsUnread { get; set; }
-        /// <summary>The lastAgentReplyAt property</summary>
+        /// <summary>Timestamp for last agent reply on the conversation.</summary>
         public DateTimeOffset? LastAgentReplyAt { get; set; }
         /// <summary>UTC timestamp when the most recent conversation event occurred.</summary>
         public DateTimeOffset? LastEventAt { get; set; }
@@ -213,9 +213,9 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>The reason a conversation appears in the priority inbox.</summary>
         public int? PriorityCallAction { get; set; }
-        /// <summary>The priorityCallAt property</summary>
+        /// <summary>Timestamp for priority call on the conversation.</summary>
         public DateTimeOffset? PriorityCallAt { get; set; }
-        /// <summary>The priorityLabel property</summary>
+        /// <summary>Priority label.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PriorityLabel { get; set; }
@@ -223,7 +223,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string PriorityLabel { get; set; }
 #endif
-        /// <summary>The priorityPreview property</summary>
+        /// <summary>Priority preview.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PriorityPreview { get; set; }

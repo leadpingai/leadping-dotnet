@@ -15,7 +15,7 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The continuationToken property</summary>
+        /// <summary>Continuation token.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ContinuationToken { get; set; }
@@ -31,7 +31,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string EligibilityRefreshAfter { get; set; }
 #endif
-        /// <summary>The items property</summary>
+        /// <summary>Items.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Leadping.OpenApiClient.Models.ConversationResponse>? Items { get; set; }
@@ -49,7 +49,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public List<string> NeedsReplyIds { get; set; }
 #endif
-        /// <summary>The pageSize property</summary>
+        /// <summary>Page size.</summary>
         public int? PageSize { get; set; }
         /// <summary>Time remaining until a scheduled action or contact window could change this page, measured on the server.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.ConversationPage_selectedConversation SelectedConversation { get; set; }
 #endif
-        /// <summary>The totalCount property</summary>
+        /// <summary>Total count.</summary>
         public int? TotalCount { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.ConversationPage"/> and sets the default values.

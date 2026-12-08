@@ -23,7 +23,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.AutomationLeadAudience Audience { get; set; }
 #endif
-        /// <summary>The excludedLeadIds property</summary>
+        /// <summary>Identifiers of the associated excluded lead records.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ExcludedLeadIds { get; set; }
@@ -31,7 +31,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public List<string> ExcludedLeadIds { get; set; }
 #endif
-        /// <summary>The requestId property</summary>
+        /// <summary>Identifier of the request.</summary>
         public Guid? RequestId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.AutomationAudienceRequest"/> and sets the default values.

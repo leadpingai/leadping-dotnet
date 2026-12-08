@@ -15,9 +15,9 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The endAt property</summary>
+        /// <summary>Timestamp for end on the appointment interval.</summary>
         public DateTimeOffset? EndAt { get; set; }
-        /// <summary>The startAt property</summary>
+        /// <summary>Timestamp for start on the appointment interval.</summary>
         public DateTimeOffset? StartAt { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.AppointmentInterval"/> and sets the default values.

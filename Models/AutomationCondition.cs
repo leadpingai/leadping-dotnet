@@ -33,7 +33,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Operator { get; set; }
 #endif
-        /// <summary>The priority property</summary>
+        /// <summary>Priority.</summary>
         public int? Priority { get; set; }
         /// <summary>Key-value settings that configure how this automation condition behaves.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

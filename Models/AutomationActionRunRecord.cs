@@ -65,7 +65,7 @@ namespace Leadping.OpenApiClient.Models
         public int? Order { get; set; }
         /// <summary>Number of processing attempts made for this workflow or delivery request.</summary>
         public int? ProcessingAttempts { get; set; }
-        /// <summary>The replyTimedOut property</summary>
+        /// <summary>Indicates reply timed out for the automation action run record.</summary>
         public bool? ReplyTimedOut { get; set; }
         /// <summary>UTC timestamp when this automation action run record was scheduled.</summary>
         public DateTimeOffset? ScheduledAt { get; set; }
