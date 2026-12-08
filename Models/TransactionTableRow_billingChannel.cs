@@ -63,5 +63,9 @@ namespace Leadping.OpenApiClient.Models
         #pragma warning disable CS1591
         Automation,
         #pragma warning restore CS1591
+        [EnumMember(Value = "markets")]
+        #pragma warning disable CS1591
+        Markets,
+        #pragma warning restore CS1591
     }
 }

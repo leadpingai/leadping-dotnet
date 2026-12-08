@@ -29,6 +29,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>Current outcomes for non-deleted, non-demo leads created in the selected period.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes? Outcomes { get; set; }
+#nullable restore
+#else
+        public global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes Outcomes { get; set; }
+#endif
         /// <summary>The sourceId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -66,6 +74,7 @@ namespace Leadping.OpenApiClient.Models
                 { "errors", n => { Errors = n.GetIntValue(); } },
                 { "leads", n => { Leads = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "outcomes", n => { Outcomes = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes>(global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes.CreateFromDiscriminatorValue); } },
                 { "sourceId", n => { SourceId = n.GetStringValue(); } },
             };
         }
@@ -80,6 +89,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteIntValue("errors", Errors);
             writer.WriteIntValue("leads", Leads);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes>("outcomes", Outcomes);
             writer.WriteStringValue("sourceId", SourceId);
             writer.WriteAdditionalData(AdditionalData);
         }

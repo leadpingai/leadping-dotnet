@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Controls demo presentation for an individual platform admin.
+    /// Controls display preferences for an individual platform admin.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AdminDemoPreferences : IAdditionalDataHolder, IParsable
@@ -19,6 +19,8 @@ namespace Leadping.OpenApiClient.Models
         public bool? ShowDemoData { get; set; }
         /// <summary>Whether demo records display a demo indicator.</summary>
         public bool? ShowDemoMarkers { get; set; }
+        /// <summary>Whether platform admin controls appear when viewing an organization.</summary>
+        public bool? ShowOrganizationAdminControls { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.AdminDemoPreferences"/> and sets the default values.
         /// </summary>
@@ -46,6 +48,7 @@ namespace Leadping.OpenApiClient.Models
             {
                 { "showDemoData", n => { ShowDemoData = n.GetBoolValue(); } },
                 { "showDemoMarkers", n => { ShowDemoMarkers = n.GetBoolValue(); } },
+                { "showOrganizationAdminControls", n => { ShowOrganizationAdminControls = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -57,6 +60,7 @@ namespace Leadping.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("showDemoData", ShowDemoData);
             writer.WriteBoolValue("showDemoMarkers", ShowDemoMarkers);
+            writer.WriteBoolValue("showOrganizationAdminControls", ShowOrganizationAdminControls);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Controls demo presentation for an individual platform admin.
+    /// Controls display preferences for an individual platform admin.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UserResponse_adminDemoPreferences : global::Leadping.OpenApiClient.Models.AdminDemoPreferences, IParsable

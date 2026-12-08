@@ -123,7 +123,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Domain { get; set; }
 #endif
-        /// <summary>Days to look back for possible duplicate leads across the organization. Zero disables detection.</summary>
+        /// <summary>Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.</summary>
         public int? DuplicateLeadLookbackDays { get; set; }
         /// <summary>Employer Identification Number used for organization and 10DLC verification.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

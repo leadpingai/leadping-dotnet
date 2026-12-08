@@ -129,6 +129,46 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Server-issued timestamp for successful Leadping Consent evidence and recipient validation.</summary>
         public DateTimeOffset? LeadpingConsentCheckedAt { get; set; }
+        /// <summary>The marketId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MarketId { get; set; }
+#nullable restore
+#else
+        public string MarketId { get; set; }
+#endif
+        /// <summary>The marketIntakeId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MarketIntakeId { get; set; }
+#nullable restore
+#else
+        public string MarketIntakeId { get; set; }
+#endif
+        /// <summary>The marketName property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MarketName { get; set; }
+#nullable restore
+#else
+        public string MarketName { get; set; }
+#endif
+        /// <summary>The marketPoolId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MarketPoolId { get; set; }
+#nullable restore
+#else
+        public string MarketPoolId { get; set; }
+#endif
+        /// <summary>The marketPoolName property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MarketPoolName { get; set; }
+#nullable restore
+#else
+        public string MarketPoolName { get; set; }
+#endif
         /// <summary>Organization ID that owns this lead&apos;s attribution metadata.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -353,6 +393,11 @@ namespace Leadping.OpenApiClient.Models
                 { "isImported", n => { IsImported = n.GetBoolValue(); } },
                 { "landingPage", n => { LandingPage = n.GetStringValue(); } },
                 { "leadpingConsentCheckedAt", n => { LeadpingConsentCheckedAt = n.GetDateTimeOffsetValue(); } },
+                { "marketId", n => { MarketId = n.GetStringValue(); } },
+                { "marketIntakeId", n => { MarketIntakeId = n.GetStringValue(); } },
+                { "marketName", n => { MarketName = n.GetStringValue(); } },
+                { "marketPoolId", n => { MarketPoolId = n.GetStringValue(); } },
+                { "marketPoolName", n => { MarketPoolName = n.GetStringValue(); } },
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
                 { "organizationName", n => { OrganizationName = n.GetStringValue(); } },
                 { "origin", n => { Origin = n.GetStringValue(); } },
@@ -412,6 +457,11 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteBoolValue("isImported", IsImported);
             writer.WriteStringValue("landingPage", LandingPage);
             writer.WriteDateTimeOffsetValue("leadpingConsentCheckedAt", LeadpingConsentCheckedAt);
+            writer.WriteStringValue("marketId", MarketId);
+            writer.WriteStringValue("marketIntakeId", MarketIntakeId);
+            writer.WriteStringValue("marketName", MarketName);
+            writer.WriteStringValue("marketPoolId", MarketPoolId);
+            writer.WriteStringValue("marketPoolName", MarketPoolName);
             writer.WriteStringValue("organizationId", OrganizationId);
             writer.WriteStringValue("organizationName", OrganizationName);
             writer.WriteStringValue("origin", Origin);
