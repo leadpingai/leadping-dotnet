@@ -3,6 +3,7 @@
 using Leadping.OpenApiClient.Automations.Item.Clone;
 using Leadping.OpenApiClient.Automations.Item.Leads;
 using Leadping.OpenApiClient.Automations.Item.Metrics;
+using Leadping.OpenApiClient.Automations.Item.RemoveAudience;
 using Leadping.OpenApiClient.Automations.Item.Run;
 using Leadping.OpenApiClient.Automations.Item.RunForAudience;
 using Leadping.OpenApiClient.Automations.Item.Runs;
@@ -37,6 +38,11 @@ namespace Leadping.OpenApiClient.Automations.Item
         public global::Leadping.OpenApiClient.Automations.Item.Metrics.MetricsRequestBuilder Metrics
         {
             get => new global::Leadping.OpenApiClient.Automations.Item.Metrics.MetricsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The removeAudience property</summary>
+        public global::Leadping.OpenApiClient.Automations.Item.RemoveAudience.RemoveAudienceRequestBuilder RemoveAudience
+        {
+            get => new global::Leadping.OpenApiClient.Automations.Item.RemoveAudience.RemoveAudienceRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The run property</summary>
         public global::Leadping.OpenApiClient.Automations.Item.Run.RunRequestBuilder Run

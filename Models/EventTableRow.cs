@@ -63,6 +63,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AutomationRunId { get; set; }
 #endif
+        /// <summary>Customer-visible reason a text step failed in the associated automation run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AutomationTextFailure { get; set; }
+#nullable restore
+#else
+        public string AutomationTextFailure { get; set; }
+#endif
         /// <summary>Monetary amount billed for this Leadping communication or transaction.</summary>
         public double? BillableAmount { get; set; }
         /// <summary>Billing state for this communication, charge, or transaction.</summary>
@@ -360,6 +368,7 @@ namespace Leadping.OpenApiClient.Models
                 { "actorUserId", n => { ActorUserId = n.GetStringValue(); } },
                 { "automationName", n => { AutomationName = n.GetStringValue(); } },
                 { "automationRunId", n => { AutomationRunId = n.GetStringValue(); } },
+                { "automationTextFailure", n => { AutomationTextFailure = n.GetStringValue(); } },
                 { "billableAmount", n => { BillableAmount = n.GetDoubleValue(); } },
                 { "billingStatus", n => { BillingStatus = n.GetStringValue(); } },
                 { "blockedAt", n => { BlockedAt = n.GetDateTimeOffsetValue(); } },
@@ -427,6 +436,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("actorUserId", ActorUserId);
             writer.WriteStringValue("automationName", AutomationName);
             writer.WriteStringValue("automationRunId", AutomationRunId);
+            writer.WriteStringValue("automationTextFailure", AutomationTextFailure);
             writer.WriteDoubleValue("billableAmount", BillableAmount);
             writer.WriteStringValue("billingStatus", BillingStatus);
             writer.WriteDateTimeOffsetValue("blockedAt", BlockedAt);

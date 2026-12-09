@@ -19,7 +19,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
     public partial class LeadsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.automations.item.leads.item collection</summary>
-        /// <param name="position">The lead identifier.</param>
+        /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Automations.Item.Leads.Item.WithLeadItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Automations.Item.Leads.Item.WithLeadItemRequestBuilder this[string position]
         {
