@@ -15,6 +15,8 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Median minutes from an accepted send to its first attributed reply, or null for no replies.</summary>
+        public double? MedianReplyMinutes { get; set; }
         /// <summary>The current template name or its recorded name for a deleted template.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -60,6 +62,7 @@ namespace Leadping.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "medianReplyMinutes", n => { MedianReplyMinutes = n.GetDoubleValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "replied", n => { Replied = n.GetIntValue(); } },
                 { "sent", n => { Sent = n.GetIntValue(); } },
@@ -73,6 +76,7 @@ namespace Leadping.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("medianReplyMinutes", MedianReplyMinutes);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("replied", Replied);
             writer.WriteIntValue("sent", Sent);

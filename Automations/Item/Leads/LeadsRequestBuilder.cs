@@ -78,9 +78,9 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
             return await RequestAdapter.SendPrimitiveAsync<bool?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Each entry identifies a lead by ID and display name.
+        /// Each entry includes the lead ID, display name, current lead status, phone number, and email address.
         /// </summary>
-        /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.IdNamePair&gt;</returns>
+        /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.AutomationEnrolledLead&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 401 status code</exception>
@@ -90,11 +90,11 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Leadping.OpenApiClient.Models.IdNamePair>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Leadping.OpenApiClient.Models.AutomationEnrolledLead>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Leadping.OpenApiClient.Models.IdNamePair>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Leadping.OpenApiClient.Models.AutomationEnrolledLead>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -106,7 +106,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
                 { "429", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "500", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
             };
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Leadping.OpenApiClient.Models.IdNamePair>(requestInfo, global::Leadping.OpenApiClient.Models.IdNamePair.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Leadping.OpenApiClient.Models.AutomationEnrolledLead>(requestInfo, global::Leadping.OpenApiClient.Models.AutomationEnrolledLead.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
@@ -129,7 +129,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
             return requestInfo;
         }
         /// <summary>
-        /// Each entry identifies a lead by ID and display name.
+        /// Each entry includes the lead ID, display name, current lead status, phone number, and email address.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
