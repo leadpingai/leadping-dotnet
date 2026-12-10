@@ -19,7 +19,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
     public partial class LeadsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.automations.item.leads.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The enrolled lead identifier.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Automations.Item.Leads.Item.WithLeadItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Automations.Item.Leads.Item.WithLeadItemRequestBuilder this[string position]
         {
@@ -47,7 +47,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
         {
         }
         /// <summary>
-        /// Removes all enrolled leads from this automation by cancelling their open runs.
+        /// Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
         /// </summary>
         /// <returns>A <see cref="bool"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -106,7 +106,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Removes all enrolled leads from this automation by cancelling their open runs.
+        /// Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -101,6 +101,14 @@ namespace Leadping.OpenApiClient.Models
         public bool? IsDemo { get; set; }
         /// <summary>UTC timestamp when this source most recently delivered a lead to Leadping.</summary>
         public DateTimeOffset? LastLeadReceivedAt { get; set; }
+        /// <summary>Destination market for new submissions when attached.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MarketId { get; set; }
+#nullable restore
+#else
+        public string MarketId { get; set; }
+#endif
         /// <summary>UTC timestamp when the resource was last modified, or null when it has not been updated.</summary>
         public DateTimeOffset? ModifiedAt { get; set; }
         /// <summary>Provides a compact API reference to another resource using its stable identifier and human-readable display name.</summary>
@@ -191,6 +199,7 @@ namespace Leadping.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
                 { "lastLeadReceivedAt", n => { LastLeadReceivedAt = n.GetDateTimeOffsetValue(); } },
+                { "marketId", n => { MarketId = n.GetStringValue(); } },
                 { "modifiedAt", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "modifiedByUser", n => { ModifiedByUser = n.GetObjectValue<global::Leadping.OpenApiClient.Models.SourceResponse_modifiedByUser>(global::Leadping.OpenApiClient.Models.SourceResponse_modifiedByUser.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -227,6 +236,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isDemo", IsDemo);
             writer.WriteDateTimeOffsetValue("lastLeadReceivedAt", LastLeadReceivedAt);
+            writer.WriteStringValue("marketId", MarketId);
             writer.WriteDateTimeOffsetValue("modifiedAt", ModifiedAt);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.SourceResponse_modifiedByUser>("modifiedByUser", ModifiedByUser);
             writer.WriteStringValue("name", Name);

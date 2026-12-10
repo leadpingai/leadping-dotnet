@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Conversations.Item.InboxAction
         {
         }
         /// <summary>
-        /// Assign an inbox action at the observed conversation reply version.
+        /// Returns false if the conversation&apos;s reply version has changed since the caller read it.
         /// </summary>
         /// <returns>A <see cref="bool"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace Leadping.OpenApiClient.Conversations.Item.InboxAction
             return await RequestAdapter.SendPrimitiveAsync<bool?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Assign an inbox action at the observed conversation reply version.
+        /// Returns false if the conversation&apos;s reply version has changed since the caller read it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,28 +89,24 @@ namespace Leadping.OpenApiClient.Conversations.Item.InboxAction
             return new global::Leadping.OpenApiClient.Conversations.Item.InboxAction.InboxActionRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Assign an inbox action at the observed conversation reply version.
+        /// Returns false if the conversation&apos;s reply version has changed since the caller read it.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class InboxActionRequestBuilderPostQueryParameters 
         {
+            /// <summary>The inbox action to assign.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("action")]
             public string? Action { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("action")]
             public string Action { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>The reply version observed when the action was selected.</summary>
             [QueryParameter("replyVersion")]
             public long? ReplyVersion { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }

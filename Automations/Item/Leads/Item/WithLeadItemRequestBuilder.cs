@@ -40,7 +40,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads.Item
         {
         }
         /// <summary>
-        /// Removes a selected lead from this automation.
+        /// Cancels this lead&apos;s open runs for the selected automation.
         /// </summary>
         /// <returns>A <see cref="bool"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads.Item
             return await RequestAdapter.SendPrimitiveAsync<bool?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Removes a selected lead from this automation.
+        /// Cancels this lead&apos;s open runs for the selected automation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

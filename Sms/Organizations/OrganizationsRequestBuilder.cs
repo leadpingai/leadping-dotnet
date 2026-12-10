@@ -16,7 +16,7 @@ namespace Leadping.OpenApiClient.Sms.Organizations
     public partial class OrganizationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.sms.organizations.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The organization whose scheduled messages should be cancelled.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Sms.Organizations.Item.WithOrganizationItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Sms.Organizations.Item.WithOrganizationItemRequestBuilder this[string position]
         {

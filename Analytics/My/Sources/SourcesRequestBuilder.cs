@@ -16,7 +16,7 @@ namespace Leadping.OpenApiClient.Analytics.My.Sources
     public partial class SourcesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Leadping.OpenApiClient.analytics.my.sources.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The lead source to report on.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Analytics.My.Sources.Item.WithSourceItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Analytics.My.Sources.Item.WithSourceItemRequestBuilder this[string position]
         {

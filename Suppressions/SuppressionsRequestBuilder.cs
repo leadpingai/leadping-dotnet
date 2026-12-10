@@ -71,9 +71,9 @@ namespace Leadping.OpenApiClient.Suppressions
         {
         }
         /// <summary>
-        /// The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+        /// Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
         /// </summary>
-        /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.SuppressionEntryResponse"/></returns>
+        /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.SuppressionUpsertResponse"/></returns>
         /// <param name="body">Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -86,11 +86,11 @@ namespace Leadping.OpenApiClient.Suppressions
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Leadping.OpenApiClient.Models.SuppressionEntryResponse?> PostAsync(global::Leadping.OpenApiClient.Models.SuppressionEntryRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Leadping.OpenApiClient.Models.SuppressionUpsertResponse?> PostAsync(global::Leadping.OpenApiClient.Models.SuppressionEntryRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Leadping.OpenApiClient.Models.SuppressionEntryResponse> PostAsync(global::Leadping.OpenApiClient.Models.SuppressionEntryRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Leadping.OpenApiClient.Models.SuppressionUpsertResponse> PostAsync(global::Leadping.OpenApiClient.Models.SuppressionEntryRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -105,10 +105,10 @@ namespace Leadping.OpenApiClient.Suppressions
                 { "429", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "500", global::Leadping.OpenApiClient.Models.ProblemDetails.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.SuppressionEntryResponse>(requestInfo, global::Leadping.OpenApiClient.Models.SuppressionEntryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.SuppressionUpsertResponse>(requestInfo, global::Leadping.OpenApiClient.Models.SuppressionUpsertResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+        /// Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.</param>

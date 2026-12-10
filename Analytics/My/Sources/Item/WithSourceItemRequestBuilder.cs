@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Analytics.My.Sources.Item
         {
         }
         /// <summary>
-        /// Get dashboard metrics for one source in the current organization.
+        /// Returns the organization&apos;s dashboard metrics filtered to the selected lead source and date range.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.MetricsDashboardResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace Leadping.OpenApiClient.Analytics.My.Sources.Item
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.MetricsDashboardResponse>(requestInfo, global::Leadping.OpenApiClient.Models.MetricsDashboardResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get dashboard metrics for one source in the current organization.
+        /// Returns the organization&apos;s dashboard metrics filtered to the selected lead source and date range.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,19 +89,17 @@ namespace Leadping.OpenApiClient.Analytics.My.Sources.Item
             return new global::Leadping.OpenApiClient.Analytics.My.Sources.Item.WithSourceItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get dashboard metrics for one source in the current organization.
+        /// Returns the organization&apos;s dashboard metrics filtered to the selected lead source and date range.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithSourceItemRequestBuilderGetQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Optional end of the reporting period.</summary>
             [QueryParameter("endAt")]
             public DateTimeOffset? EndAt { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Optional start of the reporting period.</summary>
             [QueryParameter("startAt")]
             public DateTimeOffset? StartAt { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }
