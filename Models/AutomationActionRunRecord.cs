@@ -59,6 +59,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>Organization message template used for this SMS.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageTemplateId { get; set; }
+#nullable restore
+#else
+        public string MessageTemplateId { get; set; }
+#endif
         /// <summary>UTC timestamp when Leadping will retry this automation action run record.</summary>
         public DateTimeOffset? NextRetryAt { get; set; }
         /// <summary>Sort order used to evaluate or display this automation action run record.</summary>
@@ -129,6 +137,7 @@ namespace Leadping.OpenApiClient.Models
                 { "failedAt", n => { FailedAt = n.GetDateTimeOffsetValue(); } },
                 { "failureCode", n => { FailureCode = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "messageTemplateId", n => { MessageTemplateId = n.GetStringValue(); } },
                 { "nextRetryAt", n => { NextRetryAt = n.GetDateTimeOffsetValue(); } },
                 { "order", n => { Order = n.GetIntValue(); } },
                 { "processingAttempts", n => { ProcessingAttempts = n.GetIntValue(); } },
@@ -155,6 +164,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("failedAt", FailedAt);
             writer.WriteStringValue("failureCode", FailureCode);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("messageTemplateId", MessageTemplateId);
             writer.WriteDateTimeOffsetValue("nextRetryAt", NextRetryAt);
             writer.WriteIntValue("order", Order);
             writer.WriteIntValue("processingAttempts", ProcessingAttempts);

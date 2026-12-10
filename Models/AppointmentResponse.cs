@@ -53,7 +53,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The isDemo property</summary>
+        /// <summary>Whether the appointment belongs to demo data.</summary>
         public bool? IsDemo { get; set; }
         /// <summary>Lead avatar URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

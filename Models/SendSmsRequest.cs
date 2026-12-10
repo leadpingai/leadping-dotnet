@@ -47,6 +47,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public List<string> MediaUrls { get; set; }
 #endif
+        /// <summary>Last message template inserted into the outgoing draft.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageTemplateId { get; set; }
+#nullable restore
+#else
+        public string MessageTemplateId { get; set; }
+#endif
         /// <summary>Idempotency key used to prevent duplicate outbound delivery.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -114,6 +122,7 @@ namespace Leadping.OpenApiClient.Models
                 { "conversationId", n => { ConversationId = n.GetStringValue(); } },
                 { "fromPhoneNumberId", n => { FromPhoneNumberId = n.GetStringValue(); } },
                 { "mediaUrls", n => { MediaUrls = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "messageTemplateId", n => { MessageTemplateId = n.GetStringValue(); } },
                 { "outboundIdempotencyKey", n => { OutboundIdempotencyKey = n.GetStringValue(); } },
                 { "replyVersion", n => { ReplyVersion = n.GetLongValue(); } },
                 { "scheduledFor", n => { ScheduledFor = n.GetDateTimeOffsetValue(); } },
@@ -134,6 +143,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("conversationId", ConversationId);
             writer.WriteStringValue("fromPhoneNumberId", FromPhoneNumberId);
             writer.WriteCollectionOfPrimitiveValues<string>("mediaUrls", MediaUrls);
+            writer.WriteStringValue("messageTemplateId", MessageTemplateId);
             writer.WriteStringValue("outboundIdempotencyKey", OutboundIdempotencyKey);
             writer.WriteLongValue("replyVersion", ReplyVersion);
             writer.WriteDateTimeOffsetValue("scheduledFor", ScheduledFor);
