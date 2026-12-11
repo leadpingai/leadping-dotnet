@@ -82,6 +82,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string QuietHoursTimeZoneId { get; set; }
 #endif
+        /// <summary>Show live captions by default when this user views a transcribed call.</summary>
+        public bool? ShowLiveCaptions { get; set; }
         /// <summary>Describes Leadping Consent certificate data used in Leadping API requests and responses.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -167,6 +169,7 @@ namespace Leadping.OpenApiClient.Models
                 { "quietHoursQueueEnabled", n => { QuietHoursQueueEnabled = n.GetBoolValue(); } },
                 { "quietHoursStart", n => { QuietHoursStart = n.GetTimeValue(); } },
                 { "quietHoursTimeZoneId", n => { QuietHoursTimeZoneId = n.GetStringValue(); } },
+                { "showLiveCaptions", n => { ShowLiveCaptions = n.GetBoolValue(); } },
                 { "smsConsentCertificate", n => { SmsConsentCertificate = n.GetObjectValue<global::Leadping.OpenApiClient.Models.UserNotificationPreferences_smsConsentCertificate>(global::Leadping.OpenApiClient.Models.UserNotificationPreferences_smsConsentCertificate.CreateFromDiscriminatorValue); } },
                 { "smsConsentOptedIn", n => { SmsConsentOptedIn = n.GetBoolValue(); } },
                 { "smsConsentUpdatedAt", n => { SmsConsentUpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -218,6 +221,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteBoolValue("quietHoursQueueEnabled", QuietHoursQueueEnabled);
             writer.WriteTimeValue("quietHoursStart", QuietHoursStart);
             writer.WriteStringValue("quietHoursTimeZoneId", QuietHoursTimeZoneId);
+            writer.WriteBoolValue("showLiveCaptions", ShowLiveCaptions);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.UserNotificationPreferences_smsConsentCertificate>("smsConsentCertificate", SmsConsentCertificate);
             writer.WriteBoolValue("smsConsentOptedIn", SmsConsentOptedIn);
             writer.WriteDateTimeOffsetValue("smsConsentUpdatedAt", SmsConsentUpdatedAt);

@@ -45,6 +45,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string BillingStatus { get; set; }
 #endif
+        /// <summary>The callAnalysis property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CallAnalysis { get; set; }
+#nullable restore
+#else
+        public string CallAnalysis { get; set; }
+#endif
         /// <summary>Caller ID phone number presented during the outbound call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -53,6 +61,16 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string CallerId { get; set; }
 #endif
+        /// <summary>The callRecordingFileId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CallRecordingFileId { get; set; }
+#nullable restore
+#else
+        public string CallRecordingFileId { get; set; }
+#endif
+        /// <summary>The callTranscriptionEnabled property</summary>
+        public bool? CallTranscriptionEnabled { get; set; }
         /// <summary>Ordered diagnostic entries recorded while Leadping processed this call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -185,6 +203,24 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string ToPhoneNumber { get; set; }
 #endif
+        /// <summary>The transcript property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Transcript { get; set; }
+#nullable restore
+#else
+        public string Transcript { get; set; }
+#endif
+        /// <summary>The transcriptTurns property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Leadping.OpenApiClient.Models.CallTranscriptTurn>? TranscriptTurns { get; set; }
+#nullable restore
+#else
+        public List<global::Leadping.OpenApiClient.Models.CallTranscriptTurn> TranscriptTurns { get; set; }
+#endif
+        /// <summary>The transcriptUnavailable property</summary>
+        public bool? TranscriptUnavailable { get; set; }
         /// <summary>User summary connected to this call event table row.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -256,6 +292,9 @@ namespace Leadping.OpenApiClient.Models
                 { "billableAmount", n => { BillableAmount = n.GetDoubleValue(); } },
                 { "billableSeconds", n => { BillableSeconds = n.GetIntValue(); } },
                 { "billingStatus", n => { BillingStatus = n.GetStringValue(); } },
+                { "callAnalysis", n => { CallAnalysis = n.GetStringValue(); } },
+                { "callRecordingFileId", n => { CallRecordingFileId = n.GetStringValue(); } },
+                { "callTranscriptionEnabled", n => { CallTranscriptionEnabled = n.GetBoolValue(); } },
                 { "callerId", n => { CallerId = n.GetStringValue(); } },
                 { "consoleEntries", n => { ConsoleEntries = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.CommunicationConsoleEntry>(global::Leadping.OpenApiClient.Models.CommunicationConsoleEntry.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conversationId", n => { ConversationId = n.GetStringValue(); } },
@@ -278,6 +317,9 @@ namespace Leadping.OpenApiClient.Models
                 { "status", n => { Status = n.GetEnumValue<global::Leadping.OpenApiClient.Models.CallEventTableRow_status>(); } },
                 { "statusReason", n => { StatusReason = n.GetStringValue(); } },
                 { "toPhoneNumber", n => { ToPhoneNumber = n.GetStringValue(); } },
+                { "transcript", n => { Transcript = n.GetStringValue(); } },
+                { "transcriptTurns", n => { TranscriptTurns = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.CallTranscriptTurn>(global::Leadping.OpenApiClient.Models.CallTranscriptTurn.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "transcriptUnavailable", n => { TranscriptUnavailable = n.GetBoolValue(); } },
                 { "user", n => { User = n.GetStringValue(); } },
                 { "userEmail", n => { UserEmail = n.GetStringValue(); } },
                 { "userId", n => { UserId = n.GetStringValue(); } },
@@ -298,7 +340,10 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDoubleValue("billableAmount", BillableAmount);
             writer.WriteIntValue("billableSeconds", BillableSeconds);
             writer.WriteStringValue("billingStatus", BillingStatus);
+            writer.WriteStringValue("callAnalysis", CallAnalysis);
             writer.WriteStringValue("callerId", CallerId);
+            writer.WriteStringValue("callRecordingFileId", CallRecordingFileId);
+            writer.WriteBoolValue("callTranscriptionEnabled", CallTranscriptionEnabled);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.CommunicationConsoleEntry>("consoleEntries", ConsoleEntries);
             writer.WriteStringValue("conversationId", ConversationId);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
@@ -320,6 +365,9 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteEnumValue<global::Leadping.OpenApiClient.Models.CallEventTableRow_status>("status", Status);
             writer.WriteStringValue("statusReason", StatusReason);
             writer.WriteStringValue("toPhoneNumber", ToPhoneNumber);
+            writer.WriteStringValue("transcript", Transcript);
+            writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.CallTranscriptTurn>("transcriptTurns", TranscriptTurns);
+            writer.WriteBoolValue("transcriptUnavailable", TranscriptUnavailable);
             writer.WriteStringValue("user", User);
             writer.WriteStringValue("userEmail", UserEmail);
             writer.WriteStringValue("userId", UserId);

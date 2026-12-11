@@ -83,6 +83,14 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>UTC timestamp when Leadping blocked this communication.</summary>
         public DateTimeOffset? BlockedAt { get; set; }
+        /// <summary>Archived conversation audio available through the protected files endpoint.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CallRecordingFileId { get; set; }
+#nullable restore
+#else
+        public string CallRecordingFileId { get; set; }
+#endif
         /// <summary>Messaging campaign identifier associated with this event timeline table row.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -372,6 +380,7 @@ namespace Leadping.OpenApiClient.Models
                 { "billableAmount", n => { BillableAmount = n.GetDoubleValue(); } },
                 { "billingStatus", n => { BillingStatus = n.GetStringValue(); } },
                 { "blockedAt", n => { BlockedAt = n.GetDateTimeOffsetValue(); } },
+                { "callRecordingFileId", n => { CallRecordingFileId = n.GetStringValue(); } },
                 { "campaignId", n => { CampaignId = n.GetStringValue(); } },
                 { "canEditNote", n => { CanEditNote = n.GetBoolValue(); } },
                 { "cancelReason", n => { CancelReason = n.GetStringValue(); } },
@@ -440,6 +449,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDoubleValue("billableAmount", BillableAmount);
             writer.WriteStringValue("billingStatus", BillingStatus);
             writer.WriteDateTimeOffsetValue("blockedAt", BlockedAt);
+            writer.WriteStringValue("callRecordingFileId", CallRecordingFileId);
             writer.WriteStringValue("campaignId", CampaignId);
             writer.WriteDateTimeOffsetValue("canceledAt", CanceledAt);
             writer.WriteStringValue("cancelReason", CancelReason);

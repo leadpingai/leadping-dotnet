@@ -97,6 +97,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string CalledLeadStatusId { get; set; }
 #endif
+        /// <summary>Organization preferences for call processing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Leadping.OpenApiClient.Models.OrganizationCallingSettings? CallingSettings { get; set; }
+#nullable restore
+#else
+        public global::Leadping.OpenApiClient.Models.OrganizationCallingSettings CallingSettings { get; set; }
+#endif
         /// <summary>Describes organization compliance policy data used in Leadping API requests and responses.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -319,6 +327,7 @@ namespace Leadping.OpenApiClient.Models
                 { "billingState", n => { BillingState = n.GetObjectValue<global::Leadping.OpenApiClient.Models.OrganizationResponse_billingState>(global::Leadping.OpenApiClient.Models.OrganizationResponse_billingState.CreateFromDiscriminatorValue); } },
                 { "billingTaxId", n => { BillingTaxId = n.GetStringValue(); } },
                 { "calledLeadStatusId", n => { CalledLeadStatusId = n.GetStringValue(); } },
+                { "callingSettings", n => { CallingSettings = n.GetObjectValue<global::Leadping.OpenApiClient.Models.OrganizationCallingSettings>(global::Leadping.OpenApiClient.Models.OrganizationCallingSettings.CreateFromDiscriminatorValue); } },
                 { "compliancePolicy", n => { CompliancePolicy = n.GetObjectValue<global::Leadping.OpenApiClient.Models.OrganizationResponse_compliancePolicy>(global::Leadping.OpenApiClient.Models.OrganizationResponse_compliancePolicy.CreateFromDiscriminatorValue); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -375,6 +384,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.OrganizationResponse_billingState>("billingState", BillingState);
             writer.WriteStringValue("billingTaxId", BillingTaxId);
             writer.WriteStringValue("calledLeadStatusId", CalledLeadStatusId);
+            writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.OrganizationCallingSettings>("callingSettings", CallingSettings);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.OrganizationResponse_compliancePolicy>("compliancePolicy", CompliancePolicy);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("description", Description);

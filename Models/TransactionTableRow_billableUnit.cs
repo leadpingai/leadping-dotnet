@@ -31,6 +31,18 @@ namespace Leadping.OpenApiClient.Models
         #pragma warning disable CS1591
         Voice_minute,
         #pragma warning restore CS1591
+        [EnumMember(Value = "call_analysis")]
+        #pragma warning disable CS1591
+        Call_analysis,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "call_recording_minute")]
+        #pragma warning disable CS1591
+        Call_recording_minute,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "call_transcription_minute")]
+        #pragma warning disable CS1591
+        Call_transcription_minute,
+        #pragma warning restore CS1591
         [EnumMember(Value = "call_attempt")]
         #pragma warning disable CS1591
         Call_attempt,

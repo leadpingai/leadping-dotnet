@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Sms
             get => new global::Leadping.OpenApiClient.Sms.Send.SendRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Leadping.OpenApiClient.sms.item collection</summary>
-        /// <param name="position">The SMS event identifier.</param>
+        /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Sms.Item.WithSmsEventItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Sms.Item.WithSmsEventItemRequestBuilder this[string position]
         {
