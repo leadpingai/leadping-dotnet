@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.LeadContact_streetAddress StreetAddress { get; set; }
 #endif
-        /// <summary>IANA or Windows time zone identifier used for local scheduling and reporting.</summary>
+        /// <summary>IANA time zone identifier used for local scheduling and reporting.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TimeZoneId { get; set; }

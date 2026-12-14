@@ -7,6 +7,26 @@ namespace Leadping.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum OutboundDeliveryStatus
     {
+        [EnumMember(Value = "delayed")]
+        #pragma warning disable CS1591
+        Delayed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "delivered")]
+        #pragma warning disable CS1591
+        Delivered,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "bounced")]
+        #pragma warning disable CS1591
+        Bounced,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "suppressed")]
+        #pragma warning disable CS1591
+        Suppressed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "complained")]
+        #pragma warning disable CS1591
+        Complained,
+        #pragma warning restore CS1591
         [EnumMember(Value = "pending")]
         #pragma warning disable CS1591
         Pending,

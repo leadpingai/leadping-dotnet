@@ -55,6 +55,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AutomationName { get; set; }
 #endif
+        /// <summary>Customer-visible outcome of the associated automation run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AutomationOutcome { get; set; }
+#nullable restore
+#else
+        public string AutomationOutcome { get; set; }
+#endif
         /// <summary>Automation run ID opened from this automation event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -213,6 +221,8 @@ namespace Leadping.OpenApiClient.Models
         public bool? IsBudgetDelayed { get; set; }
         /// <summary>Whether this record belongs to demo data.</summary>
         public bool? IsDemo { get; set; }
+        /// <summary>Whether another submission matched this existing lead.</summary>
+        public bool? IsDuplicateSubmission { get; set; }
         /// <summary>Lead ID associated with this timeline event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -375,6 +385,7 @@ namespace Leadping.OpenApiClient.Models
                 { "actorLeadId", n => { ActorLeadId = n.GetStringValue(); } },
                 { "actorUserId", n => { ActorUserId = n.GetStringValue(); } },
                 { "automationName", n => { AutomationName = n.GetStringValue(); } },
+                { "automationOutcome", n => { AutomationOutcome = n.GetStringValue(); } },
                 { "automationRunId", n => { AutomationRunId = n.GetStringValue(); } },
                 { "automationTextFailure", n => { AutomationTextFailure = n.GetStringValue(); } },
                 { "billableAmount", n => { BillableAmount = n.GetDoubleValue(); } },
@@ -403,6 +414,7 @@ namespace Leadping.OpenApiClient.Models
                 { "isAutomated", n => { IsAutomated = n.GetBoolValue(); } },
                 { "isBudgetDelayed", n => { IsBudgetDelayed = n.GetBoolValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
+                { "isDuplicateSubmission", n => { IsDuplicateSubmission = n.GetBoolValue(); } },
                 { "leadId", n => { LeadId = n.GetStringValue(); } },
                 { "media", n => { Media = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.MessageMediaAttachment>(global::Leadping.OpenApiClient.Models.MessageMediaAttachment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "nextRetryAt", n => { NextRetryAt = n.GetDateTimeOffsetValue(); } },
@@ -444,6 +456,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteStringValue("actorLeadId", ActorLeadId);
             writer.WriteStringValue("actorUserId", ActorUserId);
             writer.WriteStringValue("automationName", AutomationName);
+            writer.WriteStringValue("automationOutcome", AutomationOutcome);
             writer.WriteStringValue("automationRunId", AutomationRunId);
             writer.WriteStringValue("automationTextFailure", AutomationTextFailure);
             writer.WriteDoubleValue("billableAmount", BillableAmount);
@@ -472,6 +485,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteBoolValue("isAutomated", IsAutomated);
             writer.WriteBoolValue("isBudgetDelayed", IsBudgetDelayed);
             writer.WriteBoolValue("isDemo", IsDemo);
+            writer.WriteBoolValue("isDuplicateSubmission", IsDuplicateSubmission);
             writer.WriteStringValue("leadId", LeadId);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.MessageMediaAttachment>("media", Media);
             writer.WriteDateTimeOffsetValue("nextRetryAt", NextRetryAt);
