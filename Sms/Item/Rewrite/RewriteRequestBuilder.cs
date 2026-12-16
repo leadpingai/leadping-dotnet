@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Sms.Item.Rewrite
         {
         }
         /// <summary>
-        /// Draft a revision of a carrier-filtered outbound message.
+        /// Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
         /// </summary>
         /// <returns>A <see cref="string"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace Leadping.OpenApiClient.Sms.Item.Rewrite
             return await RequestAdapter.SendPrimitiveAsync<string>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Draft a revision of a carrier-filtered outbound message.
+        /// Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

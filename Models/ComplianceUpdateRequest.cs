@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Defines the input used for compliance update.
+    /// Compliance settings to apply and the source of the update.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ComplianceUpdateRequest : IAdditionalDataHolder, IParsable

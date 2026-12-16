@@ -98,7 +98,7 @@ namespace Leadping.OpenApiClient.Usage.Summary.My
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MyRequestBuilderGetQueryParameters 
         {
-            /// <summary>The period end.</summary>
+            /// <summary>End of the usage reporting period.</summary>
             [QueryParameter("periodEnd")]
             public DateTimeOffset? PeriodEnd { get; set; }
             /// <summary>The period start.</summary>

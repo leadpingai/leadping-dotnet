@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Events.Sms.Item
         {
         }
         /// <summary>
-        /// Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+        /// Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.SmsEventTableRow"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Events.Sms.Item
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.SmsEventTableRow>(requestInfo, global::Leadping.OpenApiClient.Models.SmsEventTableRow.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+        /// Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

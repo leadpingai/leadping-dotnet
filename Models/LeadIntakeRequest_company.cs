@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Business represented by a lead contact.
+    /// Business information for the company represented by a lead contact.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LeadIntakeRequest_company : global::Leadping.OpenApiClient.Models.LeadCompany, IParsable

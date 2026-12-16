@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Sms.Item.Cancel
         {
         }
         /// <summary>
-        /// Cancel a queued SMS message while its status is Scheduled to prevent sending and preserve the event record. Cancellation closes when message delivery begins.
+        /// Cancel a queued SMS while its status is Scheduled and keep the event record. You can no longer cancel once delivery begins.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.SmsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Leadping.OpenApiClient.Sms.Item.Cancel
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.SmsResponse>(requestInfo, global::Leadping.OpenApiClient.Models.SmsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Cancel a queued SMS message while its status is Scheduled to prevent sending and preserve the event record. Cancellation closes when message delivery begins.
+        /// Cancel a queued SMS while its status is Scheduled and keep the event record. You can no longer cancel once delivery begins.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

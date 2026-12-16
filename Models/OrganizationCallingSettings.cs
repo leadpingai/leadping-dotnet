@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Organization preferences for call processing.
+    /// Organization preferences for call recording, transcription and AI summaries.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OrganizationCallingSettings : IAdditionalDataHolder, IParsable

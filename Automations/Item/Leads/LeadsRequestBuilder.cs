@@ -47,7 +47,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
         {
         }
         /// <summary>
-        /// Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+        /// Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
         /// </summary>
         /// <returns>A <see cref="bool"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -78,7 +78,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
             return await RequestAdapter.SendPrimitiveAsync<bool?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+        /// Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
         /// </summary>
         /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.AutomationEnrolledLead&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -110,7 +110,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+        /// Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -129,7 +129,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Leads
             return requestInfo;
         }
         /// <summary>
-        /// Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+        /// Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

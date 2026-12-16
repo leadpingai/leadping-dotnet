@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.PaymentMethods.Item.Default
         {
         }
         /// <summary>
-        /// Sets a payment method as the default for the current organization&apos;s future invoices and billing activity.
+        /// Choose a payment method to use by default for future invoices and other billing activity in the current organization.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.StripePaymentMethodResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.PaymentMethods.Item.Default
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.StripePaymentMethodResponse>(requestInfo, global::Leadping.OpenApiClient.Models.StripePaymentMethodResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets a payment method as the default for the current organization&apos;s future invoices and billing activity.
+        /// Choose a payment method to use by default for future invoices and other billing activity in the current organization.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

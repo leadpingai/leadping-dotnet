@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Defines the input used for change billing plan.
+    /// Identifies the billing plan to apply to the organization.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ChangeBillingPlanRequest : IAdditionalDataHolder, IParsable

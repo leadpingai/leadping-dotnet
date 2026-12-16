@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Automations.Item.RemoveAudience
         {
         }
         /// <summary>
-        /// Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
+        /// Returns 202 when the removal is queued. The background job then cancels open runs for the selected leads in this automation.
         /// </summary>
         /// <returns>A <see cref="bool"/></returns>
         /// <param name="body">Runs an automation for a server-resolved audience, omitting leads the user unchecked.</param>
@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.Automations.Item.RemoveAudience
             return await RequestAdapter.SendPrimitiveAsync<bool?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
+        /// Returns 202 when the removal is queued. The background job then cancels open runs for the selected leads in this automation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Runs an automation for a server-resolved audience, omitting leads the user unchecked.</param>

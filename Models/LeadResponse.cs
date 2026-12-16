@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Describes lead data returned by Leadping.
+    /// Lead contact details, source attribution and current workflow status.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LeadResponse : IAdditionalDataHolder, IParsable
@@ -51,7 +51,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AssignedToUserId { get; set; }
 #endif
-        /// <summary>Business represented by a lead contact.</summary>
+        /// <summary>Business information for the company represented by a lead contact.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Leadping.OpenApiClient.Models.LeadResponse_company? Company { get; set; }
@@ -115,7 +115,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The service or purchase requested by a lead.</summary>
+        /// <summary>Details of the service or purchase requested by a lead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Leadping.OpenApiClient.Models.LeadResponse_inquiry? Inquiry { get; set; }

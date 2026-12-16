@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.Suppressions
         {
         }
         /// <summary>
-        /// Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
+        /// Create, update or reactivate a suppression in the current organization. Matching entries keep their ID, and created is true only for new entries.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.SuppressionUpsertResponse"/></returns>
         /// <param name="body">Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.</param>
@@ -108,7 +108,7 @@ namespace Leadping.OpenApiClient.Suppressions
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.SuppressionUpsertResponse>(requestInfo, global::Leadping.OpenApiClient.Models.SuppressionUpsertResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
+        /// Create, update or reactivate a suppression in the current organization. Matching entries keep their ID, and created is true only for new entries.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.</param>

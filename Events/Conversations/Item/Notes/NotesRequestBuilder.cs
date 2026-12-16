@@ -47,10 +47,10 @@ namespace Leadping.OpenApiClient.Events.Conversations.Item.Notes
         {
         }
         /// <summary>
-        /// Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
+        /// Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.EventTableRow"/></returns>
-        /// <param name="body">Defines the input used for create note.</param>
+        /// <param name="body">Text to record when adding a note to a conversation.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Leadping.OpenApiClient.Models.ProblemDetails">When receiving a 400 status code</exception>
@@ -84,10 +84,10 @@ namespace Leadping.OpenApiClient.Events.Conversations.Item.Notes
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.EventTableRow>(requestInfo, global::Leadping.OpenApiClient.Models.EventTableRow.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
+        /// Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Defines the input used for create note.</param>
+        /// <param name="body">Text to record when adding a note to a conversation.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

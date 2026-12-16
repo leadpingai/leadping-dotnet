@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Appointments.BookedTimes
         {
         }
         /// <summary>
-        /// Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+        /// Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
         /// </summary>
         /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.AppointmentInterval&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Leadping.OpenApiClient.Appointments.BookedTimes
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+        /// Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -94,7 +94,7 @@ namespace Leadping.OpenApiClient.Appointments.BookedTimes
             return new global::Leadping.OpenApiClient.Appointments.BookedTimes.BookedTimesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+        /// Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BookedTimesRequestBuilderGetQueryParameters 

@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.Item.Item
         {
         }
         /// <summary>
-        /// Records the opt-in or opt-out for the specified lead and channel.
+        /// As a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.SuppressionCheckResult"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Leadping.OpenApiClient.Suppressions.Admin.Leads.Item.Item.Item
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.SuppressionCheckResult>(requestInfo, global::Leadping.OpenApiClient.Models.SuppressionCheckResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Records the opt-in or opt-out for the specified lead and channel.
+        /// As a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

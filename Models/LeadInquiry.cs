@@ -9,7 +9,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// The service or purchase requested by a lead.
+    /// Details of the service or purchase requested by a lead.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LeadInquiry : IAdditionalDataHolder, IParsable

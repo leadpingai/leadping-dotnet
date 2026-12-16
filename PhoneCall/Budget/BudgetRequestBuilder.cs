@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Budget
         {
         }
         /// <summary>
-        /// Uses the current organization to determine the wallet and spending limits that apply.
+        /// Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.CallBudgetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Budget
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.CallBudgetResponse>(requestInfo, global::Leadping.OpenApiClient.Models.CallBudgetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Uses the current organization to determine the wallet and spending limits that apply.
+        /// Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

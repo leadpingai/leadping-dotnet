@@ -31,6 +31,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.CustomerAutomationHealth AutomationHealth { get; set; }
 #endif
+        /// <summary>Lead cohorts grouped by automation run during each intake period.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Leadping.OpenApiClient.Models.AutomationMetricsRow>? AutomationMetrics { get; set; }
+#nullable restore
+#else
+        public List<global::Leadping.OpenApiClient.Models.AutomationMetricsRow> AutomationMetrics { get; set; }
+#endif
         /// <summary>Aggregates an organization&apos;s SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -82,6 +90,14 @@ namespace Leadping.OpenApiClient.Models
 #nullable restore
 #else
         public global::Leadping.OpenApiClient.Models.CommunicationPerformance Performance { get; set; }
+#endif
+        /// <summary>Current outcomes for non-deleted, non-demo leads created in the selected period.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes? PreviousOutcomes { get; set; }
+#nullable restore
+#else
+        public global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes PreviousOutcomes { get; set; }
 #endif
         /// <summary>Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -158,6 +174,7 @@ namespace Leadping.OpenApiClient.Models
             {
                 { "activationHealth", n => { ActivationHealth = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerActivationHealth>(global::Leadping.OpenApiClient.Models.CustomerActivationHealth.CreateFromDiscriminatorValue); } },
                 { "automationHealth", n => { AutomationHealth = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerAutomationHealth>(global::Leadping.OpenApiClient.Models.CustomerAutomationHealth.CreateFromDiscriminatorValue); } },
+                { "automationMetrics", n => { AutomationMetrics = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationMetricsRow>(global::Leadping.OpenApiClient.Models.AutomationMetricsRow.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "communicationUsage", n => { CommunicationUsage = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerCommunicationUsage>(global::Leadping.OpenApiClient.Models.CustomerCommunicationUsage.CreateFromDiscriminatorValue); } },
                 { "generatedAt", n => { GeneratedAt = n.GetDateTimeOffsetValue(); } },
                 { "includesDemoData", n => { IncludesDemoData = n.GetBoolValue(); } },
@@ -166,6 +183,7 @@ namespace Leadping.OpenApiClient.Models
                 { "leadTrend", n => { LeadTrend = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadTrend>(global::Leadping.OpenApiClient.Models.CustomerLeadTrend.CreateFromDiscriminatorValue); } },
                 { "needsAttention", n => { NeedsAttention = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.CustomerNeedsAttentionItem>(global::Leadping.OpenApiClient.Models.CustomerNeedsAttentionItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "performance", n => { Performance = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CommunicationPerformance>(global::Leadping.OpenApiClient.Models.CommunicationPerformance.CreateFromDiscriminatorValue); } },
+                { "previousOutcomes", n => { PreviousOutcomes = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes>(global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes.CreateFromDiscriminatorValue); } },
                 { "range", n => { Range = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AnalyticsDateRange>(global::Leadping.OpenApiClient.Models.AnalyticsDateRange.CreateFromDiscriminatorValue); } },
                 { "responseMetrics", n => { ResponseMetrics = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerResponseMetrics>(global::Leadping.OpenApiClient.Models.CustomerResponseMetrics.CreateFromDiscriminatorValue); } },
                 { "sourceMetrics", n => { SourceMetrics = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.SourceMetricsRow>(global::Leadping.OpenApiClient.Models.SourceMetricsRow.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -183,6 +201,7 @@ namespace Leadping.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerActivationHealth>("activationHealth", ActivationHealth);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerAutomationHealth>("automationHealth", AutomationHealth);
+            writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationMetricsRow>("automationMetrics", AutomationMetrics);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerCommunicationUsage>("communicationUsage", CommunicationUsage);
             writer.WriteDateTimeOffsetValue("generatedAt", GeneratedAt);
             writer.WriteBoolValue("includesDemoData", IncludesDemoData);
@@ -191,6 +210,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadTrend>("leadTrend", LeadTrend);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.CustomerNeedsAttentionItem>("needsAttention", NeedsAttention);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CommunicationPerformance>("performance", Performance);
+            writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes>("previousOutcomes", PreviousOutcomes);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AnalyticsDateRange>("range", Range);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerResponseMetrics>("responseMetrics", ResponseMetrics);
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.SourceMetricsRow>("sourceMetrics", SourceMetrics);

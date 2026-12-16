@@ -47,7 +47,7 @@ namespace Leadping.OpenApiClient.MessageTemplates
         {
         }
         /// <summary>
-        /// Retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+        /// Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
         /// </summary>
         /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.MessageTemplate&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -112,7 +112,7 @@ namespace Leadping.OpenApiClient.MessageTemplates
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.MessageTemplate>(requestInfo, global::Leadping.OpenApiClient.Models.MessageTemplate.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+        /// Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

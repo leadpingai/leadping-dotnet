@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Automations.Preview
         {
         }
         /// <summary>
-        /// Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+        /// Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.AutomationPreviewResponse"/></returns>
         /// <param name="body">Defines the fields clients can send when working with automation preview.</param>
@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.Automations.Preview
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.AutomationPreviewResponse>(requestInfo, global::Leadping.OpenApiClient.Models.AutomationPreviewResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+        /// Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines the fields clients can send when working with automation preview.</param>
@@ -102,7 +102,7 @@ namespace Leadping.OpenApiClient.Automations.Preview
             return new global::Leadping.OpenApiClient.Automations.Preview.PreviewRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+        /// Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PreviewRequestBuilderPostQueryParameters 

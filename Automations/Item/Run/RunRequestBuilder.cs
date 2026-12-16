@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Run
         {
         }
         /// <summary>
-        /// Starts the specified automation through its manual trigger and returns the newly created execution record.
+        /// Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.AutomationRunRecord"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Run
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.AutomationRunRecord>(requestInfo, global::Leadping.OpenApiClient.Models.AutomationRunRecord.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Starts the specified automation through its manual trigger and returns the newly created execution record.
+        /// Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Next.Mobile.Item
         {
         }
         /// <summary>
-        /// Applies the supplied inbox filters and uses the mobile dialing flow.
+        /// Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.PhoneCallResponse"/></returns>
         /// <param name="body">Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.</param>
@@ -69,7 +69,7 @@ namespace Leadping.OpenApiClient.PhoneCall.Next.Mobile.Item
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.PhoneCallResponse>(requestInfo, global::Leadping.OpenApiClient.Models.PhoneCallResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Applies the supplied inbox filters and uses the mobile dialing flow.
+        /// Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.</param>

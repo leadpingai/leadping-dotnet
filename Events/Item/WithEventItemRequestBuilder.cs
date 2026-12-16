@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Events.Item
         {
         }
         /// <summary>
-        /// Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+        /// Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.EventTableRow"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Events.Item
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.EventTableRow>(requestInfo, global::Leadping.OpenApiClient.Models.EventTableRow.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+        /// Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

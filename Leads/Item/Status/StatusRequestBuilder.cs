@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Leads.Item.Status
         {
         }
         /// <summary>
-        /// Sets the lead&apos;s current structured status and records the change for audit, automation, and reporting.
+        /// Sets the lead&apos;s current structured status and records the status change for audit history, automation triggers and reporting.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.LeadStatusChangeResponse"/></returns>
         /// <param name="body">Defines a lead status transition or correction, including its target status, effective time, source, and explanatory context.</param>
@@ -73,7 +73,7 @@ namespace Leadping.OpenApiClient.Leads.Item.Status
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.LeadStatusChangeResponse>(requestInfo, global::Leadping.OpenApiClient.Models.LeadStatusChangeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets the lead&apos;s current structured status and records the change for audit, automation, and reporting.
+        /// Sets the lead&apos;s current structured status and records the status change for audit history, automation triggers and reporting.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines a lead status transition or correction, including its target status, effective time, source, and explanatory context.</param>

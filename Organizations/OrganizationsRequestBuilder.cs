@@ -28,7 +28,7 @@ namespace Leadping.OpenApiClient.Organizations
             get => new global::Leadping.OpenApiClient.Organizations.Me.MeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Leadping.OpenApiClient.organizations.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Identifier of the organization whose calling preferences will change.</param>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Organizations.Item.OrganizationsItemRequestBuilder"/></returns>
         public global::Leadping.OpenApiClient.Organizations.Item.OrganizationsItemRequestBuilder this[string position]
         {

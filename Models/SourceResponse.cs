@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Describes lead source data returned by Leadping.
+    /// Lead source configuration and identifying information for attribution.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SourceResponse : IAdditionalDataHolder, IParsable

@@ -40,7 +40,7 @@ namespace Leadping.OpenApiClient.Leads.Item.StatusHistory
         {
         }
         /// <summary>
-        /// Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+        /// Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
         /// </summary>
         /// <returns>A List&lt;global::Leadping.OpenApiClient.Models.LeadStatusChangeResponse&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +74,7 @@ namespace Leadping.OpenApiClient.Leads.Item.StatusHistory
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+        /// Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

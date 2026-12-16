@@ -15,14 +15,30 @@ namespace Leadping.OpenApiClient.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>All bookings, including repeat appointments.</summary>
+        public int? AppointmentsBooked { get; set; }
+        /// <summary>Distinct leads with at least one booking.</summary>
+        public int? BookedLeads { get; set; }
+        /// <summary>Cancelled appointments.</summary>
+        public int? CancelledAppointments { get; set; }
+        /// <summary>Appointments explicitly marked complete.</summary>
+        public int? CompletedAppointments { get; set; }
         /// <summary>Distinct leads with a prospect reply or answered call since creation, through generation time.</summary>
         public int? ContactedLeads { get; set; }
+        /// <summary>Leads with a booking at or after first contact.</summary>
+        public int? ContactedThenBookedLeads { get; set; }
         /// <summary>Leads whose current status category is Converted.</summary>
         public int? ConvertedLeads { get; set; }
+        /// <summary>Median minutes from intake to first booking among booked leads.</summary>
+        public double? MedianBookingMinutes { get; set; }
         /// <summary>Median time to the first manual SMS send attempt or placed outbound call, among attempted leads only.</summary>
         public double? MedianFirstAttemptMinutes { get; set; }
         /// <summary>Enabled, unarchived open or qualified leads with an overdue incomplete follow-up, or neither a manual attempt nor contact.</summary>
         public int? NeedsFollowUpLeads { get; set; }
+        /// <summary>Appointments explicitly marked as no-shows.</summary>
+        public int? NoShowAppointments { get; set; }
+        /// <summary>Leads currently marked qualified.</summary>
+        public int? QualifiedLeads { get; set; }
         /// <summary>Number of non-deleted, non-demo leads created in the selected period.</summary>
         public int? TotalLeads { get; set; }
         /// <summary>
@@ -50,10 +66,18 @@ namespace Leadping.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "appointmentsBooked", n => { AppointmentsBooked = n.GetIntValue(); } },
+                { "bookedLeads", n => { BookedLeads = n.GetIntValue(); } },
+                { "cancelledAppointments", n => { CancelledAppointments = n.GetIntValue(); } },
+                { "completedAppointments", n => { CompletedAppointments = n.GetIntValue(); } },
                 { "contactedLeads", n => { ContactedLeads = n.GetIntValue(); } },
+                { "contactedThenBookedLeads", n => { ContactedThenBookedLeads = n.GetIntValue(); } },
                 { "convertedLeads", n => { ConvertedLeads = n.GetIntValue(); } },
+                { "medianBookingMinutes", n => { MedianBookingMinutes = n.GetDoubleValue(); } },
                 { "medianFirstAttemptMinutes", n => { MedianFirstAttemptMinutes = n.GetDoubleValue(); } },
                 { "needsFollowUpLeads", n => { NeedsFollowUpLeads = n.GetIntValue(); } },
+                { "noShowAppointments", n => { NoShowAppointments = n.GetIntValue(); } },
+                { "qualifiedLeads", n => { QualifiedLeads = n.GetIntValue(); } },
                 { "totalLeads", n => { TotalLeads = n.GetIntValue(); } },
             };
         }
@@ -64,10 +88,18 @@ namespace Leadping.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("appointmentsBooked", AppointmentsBooked);
+            writer.WriteIntValue("bookedLeads", BookedLeads);
+            writer.WriteIntValue("cancelledAppointments", CancelledAppointments);
+            writer.WriteIntValue("completedAppointments", CompletedAppointments);
             writer.WriteIntValue("contactedLeads", ContactedLeads);
+            writer.WriteIntValue("contactedThenBookedLeads", ContactedThenBookedLeads);
             writer.WriteIntValue("convertedLeads", ConvertedLeads);
+            writer.WriteDoubleValue("medianBookingMinutes", MedianBookingMinutes);
             writer.WriteDoubleValue("medianFirstAttemptMinutes", MedianFirstAttemptMinutes);
             writer.WriteIntValue("needsFollowUpLeads", NeedsFollowUpLeads);
+            writer.WriteIntValue("noShowAppointments", NoShowAppointments);
+            writer.WriteIntValue("qualifiedLeads", QualifiedLeads);
             writer.WriteIntValue("totalLeads", TotalLeads);
             writer.WriteAdditionalData(AdditionalData);
         }

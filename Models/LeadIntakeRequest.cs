@@ -60,7 +60,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string City { get; set; }
 #endif
-        /// <summary>Business represented by a lead contact.</summary>
+        /// <summary>Business information for the company represented by a lead contact.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Leadping.OpenApiClient.Models.LeadIntakeRequest_company? Company { get; set; }
@@ -156,7 +156,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string IdempotencyKey { get; set; }
 #endif
-        /// <summary>The service or purchase requested by a lead.</summary>
+        /// <summary>Details of the service or purchase requested by a lead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Leadping.OpenApiClient.Models.LeadIntakeRequest_inquiry? Inquiry { get; set; }

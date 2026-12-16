@@ -23,6 +23,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public global::Leadping.OpenApiClient.Models.CustomerAutomationHealth AutomationHealth { get; set; }
 #endif
+        /// <summary>Lead cohorts grouped by automation run during each intake period.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Leadping.OpenApiClient.Models.AutomationMetricsRow>? AutomationMetrics { get; set; }
+#nullable restore
+#else
+        public List<global::Leadping.OpenApiClient.Models.AutomationMetricsRow> AutomationMetrics { get; set; }
+#endif
         /// <summary>Aggregates an organization&apos;s SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -48,6 +56,14 @@ namespace Leadping.OpenApiClient.Models
 #nullable restore
 #else
         public global::Leadping.OpenApiClient.Models.CustomerLeadTrend LeadTrend { get; set; }
+#endif
+        /// <summary>Current outcomes for non-deleted, non-demo leads created in the selected period.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes? PreviousOutcomes { get; set; }
+#nullable restore
+#else
+        public global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes PreviousOutcomes { get; set; }
 #endif
         /// <summary>Name of the source when the report covers a single source.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -83,10 +99,12 @@ namespace Leadping.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "automationHealth", n => { AutomationHealth = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerAutomationHealth>(global::Leadping.OpenApiClient.Models.CustomerAutomationHealth.CreateFromDiscriminatorValue); } },
+                { "automationMetrics", n => { AutomationMetrics = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationMetricsRow>(global::Leadping.OpenApiClient.Models.AutomationMetricsRow.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "communicationUsage", n => { CommunicationUsage = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerCommunicationUsage>(global::Leadping.OpenApiClient.Models.CustomerCommunicationUsage.CreateFromDiscriminatorValue); } },
                 { "includesDemoData", n => { IncludesDemoData = n.GetBoolValue(); } },
                 { "leadOutcomes", n => { LeadOutcomes = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes>(global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes.CreateFromDiscriminatorValue); } },
                 { "leadTrend", n => { LeadTrend = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadTrend>(global::Leadping.OpenApiClient.Models.CustomerLeadTrend.CreateFromDiscriminatorValue); } },
+                { "previousOutcomes", n => { PreviousOutcomes = n.GetObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes>(global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes.CreateFromDiscriminatorValue); } },
                 { "sourceName", n => { SourceName = n.GetStringValue(); } },
             };
         }
@@ -98,10 +116,12 @@ namespace Leadping.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerAutomationHealth>("automationHealth", AutomationHealth);
+            writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationMetricsRow>("automationMetrics", AutomationMetrics);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerCommunicationUsage>("communicationUsage", CommunicationUsage);
             writer.WriteBoolValue("includesDemoData", IncludesDemoData);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes>("leadOutcomes", LeadOutcomes);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadTrend>("leadTrend", LeadTrend);
+            writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.CustomerLeadOutcomes>("previousOutcomes", PreviousOutcomes);
             writer.WriteStringValue("sourceName", SourceName);
             writer.WriteAdditionalData(AdditionalData);
         }

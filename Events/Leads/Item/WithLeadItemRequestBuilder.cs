@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Events.Leads.Item
         {
         }
         /// <summary>
-        /// Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+        /// Review a lead’s event history one page at a time, including communication records, routing decisions, automation activity and event changes.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.PagedResultOfEventTableRow"/></returns>
         /// <param name="body">Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.</param>
@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.Events.Leads.Item
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.PagedResultOfEventTableRow>(requestInfo, global::Leadping.OpenApiClient.Models.PagedResultOfEventTableRow.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+        /// Review a lead’s event history one page at a time, including communication records, routing decisions, automation activity and event changes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.</param>

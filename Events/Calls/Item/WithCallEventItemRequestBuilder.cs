@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Events.Calls.Item
         {
         }
         /// <summary>
-        /// Returns one call event, including call metadata, provider status, related lead, and communication context.
+        /// Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.CallEventTableRow"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Events.Calls.Item
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.CallEventTableRow>(requestInfo, global::Leadping.OpenApiClient.Models.CallEventTableRow.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one call event, including call metadata, provider status, related lead, and communication context.
+        /// Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

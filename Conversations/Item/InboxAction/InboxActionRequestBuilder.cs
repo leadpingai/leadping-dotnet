@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Conversations.Item.InboxAction
         {
         }
         /// <summary>
-        /// Returns false if the conversation&apos;s reply version has changed since the caller read it.
+        /// Returns false if the conversation&apos;s reply version has changed since the caller read it. Refresh the conversation before retrying.
         /// </summary>
         /// <returns>A <see cref="bool"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Leadping.OpenApiClient.Conversations.Item.InboxAction
             return await RequestAdapter.SendPrimitiveAsync<bool?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns false if the conversation&apos;s reply version has changed since the caller read it.
+        /// Returns false if the conversation&apos;s reply version has changed since the caller read it. Refresh the conversation before retrying.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Leadping.OpenApiClient.Conversations.Item.InboxAction
             return new global::Leadping.OpenApiClient.Conversations.Item.InboxAction.InboxActionRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns false if the conversation&apos;s reply version has changed since the caller read it.
+        /// Returns false if the conversation&apos;s reply version has changed since the caller read it. Refresh the conversation before retrying.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class InboxActionRequestBuilderPostQueryParameters 

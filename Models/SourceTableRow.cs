@@ -33,6 +33,8 @@ namespace Leadping.OpenApiClient.Models
         public bool? AutomaticConsentValidation { get; set; }
         /// <summary>Whether lead phone numbers are looked up automatically during intake.</summary>
         public bool? AutomaticPhoneLookup { get; set; }
+        /// <summary>Whether this source is eligible for lead file imports.</summary>
+        public bool? CanImportLeads { get; set; }
         /// <summary>Indicates whether the organization or sender passed compliance review.</summary>
         public bool? ComplianceApproved { get; set; }
         /// <summary>Configured cost charged when this source creates a billable lead.</summary>
@@ -85,6 +87,8 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Whether this record belongs to demo data.</summary>
         public bool? IsDemo { get; set; }
+        /// <summary>Whether this is the organization&apos;s default file upload source.</summary>
+        public bool? IsFileUploadSource { get; set; }
         /// <summary>UTC timestamp when this source most recently delivered a lead to Leadping.</summary>
         public DateTimeOffset? LastLeadReceivedAt { get; set; }
         /// <summary>UTC timestamp when this lead source table row was last modified.</summary>
@@ -164,6 +168,7 @@ namespace Leadping.OpenApiClient.Models
                 { "apiKeyTotalUses", n => { ApiKeyTotalUses = n.GetLongValue(); } },
                 { "automaticConsentValidation", n => { AutomaticConsentValidation = n.GetBoolValue(); } },
                 { "automaticPhoneLookup", n => { AutomaticPhoneLookup = n.GetBoolValue(); } },
+                { "canImportLeads", n => { CanImportLeads = n.GetBoolValue(); } },
                 { "complianceApproved", n => { ComplianceApproved = n.GetBoolValue(); } },
                 { "costPerLead", n => { CostPerLead = n.GetDoubleValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -175,6 +180,7 @@ namespace Leadping.OpenApiClient.Models
                 { "firstLeadReceivedAt", n => { FirstLeadReceivedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isDemo", n => { IsDemo = n.GetBoolValue(); } },
+                { "isFileUploadSource", n => { IsFileUploadSource = n.GetBoolValue(); } },
                 { "lastLeadReceivedAt", n => { LastLeadReceivedAt = n.GetDateTimeOffsetValue(); } },
                 { "modifiedAt", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "modifiedByUser", n => { ModifiedByUser = n.GetObjectValue<global::Leadping.OpenApiClient.Models.SourceTableRow_modifiedByUser>(global::Leadping.OpenApiClient.Models.SourceTableRow_modifiedByUser.CreateFromDiscriminatorValue); } },
@@ -199,6 +205,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteLongValue("apiKeyTotalUses", ApiKeyTotalUses);
             writer.WriteBoolValue("automaticConsentValidation", AutomaticConsentValidation);
             writer.WriteBoolValue("automaticPhoneLookup", AutomaticPhoneLookup);
+            writer.WriteBoolValue("canImportLeads", CanImportLeads);
             writer.WriteBoolValue("complianceApproved", ComplianceApproved);
             writer.WriteDoubleValue("costPerLead", CostPerLead);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
@@ -210,6 +217,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("firstLeadReceivedAt", FirstLeadReceivedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isDemo", IsDemo);
+            writer.WriteBoolValue("isFileUploadSource", IsFileUploadSource);
             writer.WriteDateTimeOffsetValue("lastLeadReceivedAt", LastLeadReceivedAt);
             writer.WriteDateTimeOffsetValue("modifiedAt", ModifiedAt);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.SourceTableRow_modifiedByUser>("modifiedByUser", ModifiedByUser);

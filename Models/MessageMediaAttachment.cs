@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Media attached to an SMS/MMS conversation event.
+    /// Media file attached to a message in an SMS or MMS conversation.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MessageMediaAttachment : IAdditionalDataHolder, IParsable

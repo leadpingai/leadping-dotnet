@@ -17,6 +17,8 @@ namespace Leadping.OpenApiClient.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Timestamp for end on the appointment interval.</summary>
         public DateTimeOffset? EndAt { get; set; }
+        /// <summary>The external property</summary>
+        public bool? External { get; set; }
         /// <summary>Timestamp for start on the appointment interval.</summary>
         public DateTimeOffset? StartAt { get; set; }
         /// <summary>
@@ -45,6 +47,7 @@ namespace Leadping.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "endAt", n => { EndAt = n.GetDateTimeOffsetValue(); } },
+                { "external", n => { External = n.GetBoolValue(); } },
                 { "startAt", n => { StartAt = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -56,6 +59,7 @@ namespace Leadping.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("endAt", EndAt);
+            writer.WriteBoolValue("external", External);
             writer.WriteDateTimeOffsetValue("startAt", StartAt);
             writer.WriteAdditionalData(AdditionalData);
         }

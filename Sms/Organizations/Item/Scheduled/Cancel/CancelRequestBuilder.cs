@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Sms.Organizations.Item.Scheduled.Cancel
         {
         }
         /// <summary>
-        /// Returns the number of scheduled messages cancelled for the specified organization.
+        /// Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
         /// </summary>
         /// <returns>A <see cref="int"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Leadping.OpenApiClient.Sms.Organizations.Item.Scheduled.Cancel
             return await RequestAdapter.SendPrimitiveAsync<int?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the number of scheduled messages cancelled for the specified organization.
+        /// Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

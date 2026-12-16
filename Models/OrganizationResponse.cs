@@ -97,7 +97,7 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string CalledLeadStatusId { get; set; }
 #endif
-        /// <summary>Organization preferences for call processing.</summary>
+        /// <summary>Organization preferences for call recording, transcription and AI summaries.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Leadping.OpenApiClient.Models.OrganizationCallingSettings? CallingSettings { get; set; }

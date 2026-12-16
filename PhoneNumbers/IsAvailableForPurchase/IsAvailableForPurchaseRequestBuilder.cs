@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.PhoneNumbers.IsAvailableForPurchase
         {
         }
         /// <summary>
-        /// Checks whether a phone number can be purchased for the current organization before creating or assigning it.
+        /// Check whether the current organization can purchase a specific phone number before you try to add it to the organization.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.PhoneNumberAvailabilityResponse"/></returns>
         /// <param name="body">Defines the phone number and capability requirements Leadping should verify before purchase or assignment.</param>
@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.PhoneNumbers.IsAvailableForPurchase
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.PhoneNumberAvailabilityResponse>(requestInfo, global::Leadping.OpenApiClient.Models.PhoneNumberAvailabilityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Checks whether a phone number can be purchased for the current organization before creating or assigning it.
+        /// Check whether the current organization can purchase a specific phone number before you try to add it to the organization.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines the phone number and capability requirements Leadping should verify before purchase or assignment.</param>

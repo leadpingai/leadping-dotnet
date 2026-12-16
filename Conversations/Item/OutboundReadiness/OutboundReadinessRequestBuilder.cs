@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Conversations.Item.OutboundReadiness
         {
         }
         /// <summary>
-        /// Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+        /// Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.OutgoingNumberSelectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Conversations.Item.OutboundReadiness
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.OutgoingNumberSelectionResponse>(requestInfo, global::Leadping.OpenApiClient.Models.OutgoingNumberSelectionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+        /// Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Leadping.OpenApiClient.Conversations.Item.OutboundReadiness
             return new global::Leadping.OpenApiClient.Conversations.Item.OutboundReadiness.OutboundReadinessRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+        /// Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OutboundReadinessRequestBuilderGetQueryParameters 

@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Conversations.Lead.Item.Contactability
         {
         }
         /// <summary>
-        /// Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+        /// Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.LeadContactabilityResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Conversations.Lead.Item.Contactability
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.LeadContactabilityResponse>(requestInfo, global::Leadping.OpenApiClient.Models.LeadContactabilityResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+        /// Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

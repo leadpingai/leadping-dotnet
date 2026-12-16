@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Leads.FollowUps
         {
         }
         /// <summary>
-        /// Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+        /// List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.PagedResultOfLeadFollowUpResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Leads.FollowUps
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.PagedResultOfLeadFollowUpResponse>(requestInfo, global::Leadping.OpenApiClient.Models.PagedResultOfLeadFollowUpResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+        /// List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Leadping.OpenApiClient.Leads.FollowUps
             return new global::Leadping.OpenApiClient.Leads.FollowUps.FollowUpsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+        /// List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FollowUpsRequestBuilderGetQueryParameters 

@@ -46,7 +46,7 @@ namespace Leadping.OpenApiClient.Sources.Item
         {
         }
         /// <summary>
-        /// Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+        /// Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -148,7 +148,7 @@ namespace Leadping.OpenApiClient.Sources.Item
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.SourceResponse>(requestInfo, global::Leadping.OpenApiClient.Models.SourceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+        /// Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

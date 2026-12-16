@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// Describes tag data returned by Leadping.
+    /// Identifies a tag used to categorize leads within an organization.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TagResponse : IAdditionalDataHolder, IParsable

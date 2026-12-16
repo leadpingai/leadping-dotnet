@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Appointments.Item.Complete
         {
         }
         /// <summary>
-        /// Mark a callback appointment as completed in Leadping. Supply the expected revision so the API can detect another user’s changes before recording completion.
+        /// Mark a callback appointment as completed. Include the expected revision so Leadping can detect changes made by another user.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.AppointmentResponse"/></returns>
         /// <param name="body">Protects appointment actions against concurrent edits.</param>
@@ -73,7 +73,7 @@ namespace Leadping.OpenApiClient.Appointments.Item.Complete
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.AppointmentResponse>(requestInfo, global::Leadping.OpenApiClient.Models.AppointmentResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Mark a callback appointment as completed in Leadping. Supply the expected revision so the API can detect another user’s changes before recording completion.
+        /// Mark a callback appointment as completed. Include the expected revision so Leadping can detect changes made by another user.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Protects appointment actions against concurrent edits.</param>

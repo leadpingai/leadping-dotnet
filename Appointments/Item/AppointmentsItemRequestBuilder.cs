@@ -3,6 +3,7 @@
 using Leadping.OpenApiClient.Appointments.Item.Cancel;
 using Leadping.OpenApiClient.Appointments.Item.Complete;
 using Leadping.OpenApiClient.Appointments.Item.Dismiss;
+using Leadping.OpenApiClient.Appointments.Item.NoShow;
 using Leadping.OpenApiClient.Appointments.Item.Snooze;
 using Leadping.OpenApiClient.Models;
 using Microsoft.Kiota.Abstractions.Extensions;
@@ -35,6 +36,11 @@ namespace Leadping.OpenApiClient.Appointments.Item
         public global::Leadping.OpenApiClient.Appointments.Item.Dismiss.DismissRequestBuilder Dismiss
         {
             get => new global::Leadping.OpenApiClient.Appointments.Item.Dismiss.DismissRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The noShow property</summary>
+        public global::Leadping.OpenApiClient.Appointments.Item.NoShow.NoShowRequestBuilder NoShow
+        {
+            get => new global::Leadping.OpenApiClient.Appointments.Item.NoShow.NoShowRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The snooze property</summary>
         public global::Leadping.OpenApiClient.Appointments.Item.Snooze.SnoozeRequestBuilder Snooze

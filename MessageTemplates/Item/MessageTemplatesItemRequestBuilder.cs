@@ -65,7 +65,7 @@ namespace Leadping.OpenApiClient.MessageTemplates.Item
             return await RequestAdapter.SendPrimitiveAsync<bool?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use the template identifier returned by the organization’s template list.
+        /// Retrieve one reusable message draft using the template identifier returned by the organization’s template list.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.MessageTemplate"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -152,7 +152,7 @@ namespace Leadping.OpenApiClient.MessageTemplates.Item
             return requestInfo;
         }
         /// <summary>
-        /// Use the template identifier returned by the organization’s template list.
+        /// Retrieve one reusable message draft using the template identifier returned by the organization’s template list.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

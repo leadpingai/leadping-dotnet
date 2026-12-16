@@ -79,7 +79,7 @@ namespace Leadping.OpenApiClient.LeadStatuses
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates a reusable lead status for the current organization to categorize, organize, and track leads consistently throughout its sales and follow-up workflow.
+        /// Create a reusable lead status for your organization so team members can categorize leads and track their progress through follow-up.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.LeadStatusResponse"/></returns>
         /// <param name="body">Defines the editable values used to create or update a lead status.</param>
@@ -135,7 +135,7 @@ namespace Leadping.OpenApiClient.LeadStatuses
             return requestInfo;
         }
         /// <summary>
-        /// Creates a reusable lead status for the current organization to categorize, organize, and track leads consistently throughout its sales and follow-up workflow.
+        /// Create a reusable lead status for your organization so team members can categorize leads and track their progress through follow-up.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines the editable values used to create or update a lead status.</param>

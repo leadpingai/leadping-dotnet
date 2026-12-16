@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Notifications.UnreadCount
         {
         }
         /// <summary>
-        /// Returns the current user&apos;s unread notification count for badge updates and notification center state.
+        /// Returns the current user&apos;s unread notification count. Use it to refresh the badge without fetching the full notification list.
         /// </summary>
         /// <returns>A <see cref="int"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Leadping.OpenApiClient.Notifications.UnreadCount
             return await RequestAdapter.SendPrimitiveAsync<int?>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the current user&apos;s unread notification count for badge updates and notification center state.
+        /// Returns the current user&apos;s unread notification count. Use it to refresh the badge without fetching the full notification list.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

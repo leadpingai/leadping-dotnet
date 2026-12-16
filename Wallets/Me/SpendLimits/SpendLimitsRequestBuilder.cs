@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Wallets.Me.SpendLimits
         {
         }
         /// <summary>
-        /// Returns organization and channel budgets and usage in the current UTC periods.
+        /// Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.SpendLimitsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +102,7 @@ namespace Leadping.OpenApiClient.Wallets.Me.SpendLimits
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.SpendLimitsResponse>(requestInfo, global::Leadping.OpenApiClient.Models.SpendLimitsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns organization and channel budgets and usage in the current UTC periods.
+        /// Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

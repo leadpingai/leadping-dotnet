@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Organizations.Item.Calling
         {
         }
         /// <summary>
-        /// Update organization calling preferences.
+        /// Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.OrganizationCallingSettings"/></returns>
         /// <param name="body">Updates the supplied calling preferences and preserves omitted values.</param>
@@ -63,7 +63,7 @@ namespace Leadping.OpenApiClient.Organizations.Item.Calling
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.OrganizationCallingSettings>(requestInfo, global::Leadping.OpenApiClient.Models.OrganizationCallingSettings.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update organization calling preferences.
+        /// Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Updates the supplied calling preferences and preserves omitted values.</param>

@@ -8,7 +8,7 @@ using System;
 namespace Leadping.OpenApiClient.Models
 {
     /// <summary>
-    /// A page of safe organization API-key previews.
+    /// A page of organization API key previews that omit secret key material.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OrganizationApiKeyListResponse : IAdditionalDataHolder, IParsable

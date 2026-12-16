@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Reports.Exports.Item.Download
         {
         }
         /// <summary>
-        /// Validates an export download token and redirects to the generated file when the current-user report is ready.
+        /// Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.UserDataExportDownloadResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Leadping.OpenApiClient.Reports.Exports.Item.Download
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.UserDataExportDownloadResponse>(requestInfo, global::Leadping.OpenApiClient.Models.UserDataExportDownloadResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Validates an export download token and redirects to the generated file when the current-user report is ready.
+        /// Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -97,7 +97,7 @@ namespace Leadping.OpenApiClient.Reports.Exports.Item.Download
             return new global::Leadping.OpenApiClient.Reports.Exports.Item.Download.DownloadRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Validates an export download token and redirects to the generated file when the current-user report is ready.
+        /// Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DownloadRequestBuilderGetQueryParameters 

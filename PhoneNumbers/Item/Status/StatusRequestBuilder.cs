@@ -100,10 +100,10 @@ namespace Leadping.OpenApiClient.PhoneNumbers.Item.Status
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class StatusRequestBuilderGetQueryParameters 
         {
-            /// <summary>The end date.</summary>
+            /// <summary>End date of the reporting period.</summary>
             [QueryParameter("endDate")]
             public Date? EndDate { get; set; }
-            /// <summary>The start date.</summary>
+            /// <summary>Start date of the reporting period.</summary>
             [QueryParameter("startDate")]
             public Date? StartDate { get; set; }
             /// <summary>The window days.</summary>

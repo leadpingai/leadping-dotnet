@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Leads.Item.Archive
         {
         }
         /// <summary>
-        /// Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+        /// Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.LeadResponse"/></returns>
         /// <param name="body">Defines the fields clients can send when working with lead archive.</param>
@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.Leads.Item.Archive
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.LeadResponse>(requestInfo, global::Leadping.OpenApiClient.Models.LeadResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+        /// Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Defines the fields clients can send when working with lead archive.</param>

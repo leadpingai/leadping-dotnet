@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Clone
         {
         }
         /// <summary>
-        /// The Location header identifies the new workflow. Enable it separately when it is ready to run.
+        /// Create a disabled copy of an automation in the same organization. Use the Location header to review the copy before enabling it.
         /// </summary>
         /// <returns>A <see cref="global::Leadping.OpenApiClient.Models.AutomationResponse"/></returns>
         /// <param name="body">Supplies the name of the new, disabled copy of an automation.</param>
@@ -71,7 +71,7 @@ namespace Leadping.OpenApiClient.Automations.Item.Clone
             return await RequestAdapter.SendAsync<global::Leadping.OpenApiClient.Models.AutomationResponse>(requestInfo, global::Leadping.OpenApiClient.Models.AutomationResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The Location header identifies the new workflow. Enable it separately when it is ready to run.
+        /// Create a disabled copy of an automation in the same organization. Use the Location header to review the copy before enabling it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Supplies the name of the new, disabled copy of an automation.</param>

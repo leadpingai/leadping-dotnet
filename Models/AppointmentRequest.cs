@@ -45,6 +45,8 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string Notes { get; set; }
 #endif
+        /// <summary>Confirms a manual booking despite an external calendar conflict.</summary>
+        public bool? OverrideGoogleBusy { get; set; }
         /// <summary>Timestamp for start on the appointment.</summary>
         public DateTimeOffset? StartAt { get; set; }
         /// <summary>Time zone identifier used to interpret local times.</summary>
@@ -94,6 +96,7 @@ namespace Leadping.OpenApiClient.Models
                 { "expectedRevision", n => { ExpectedRevision = n.GetLongValue(); } },
                 { "leadId", n => { LeadId = n.GetStringValue(); } },
                 { "notes", n => { Notes = n.GetStringValue(); } },
+                { "overrideGoogleBusy", n => { OverrideGoogleBusy = n.GetBoolValue(); } },
                 { "startAt", n => { StartAt = n.GetDateTimeOffsetValue(); } },
                 { "timeZoneId", n => { TimeZoneId = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
@@ -112,6 +115,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteLongValue("expectedRevision", ExpectedRevision);
             writer.WriteStringValue("leadId", LeadId);
             writer.WriteStringValue("notes", Notes);
+            writer.WriteBoolValue("overrideGoogleBusy", OverrideGoogleBusy);
             writer.WriteDateTimeOffsetValue("startAt", StartAt);
             writer.WriteStringValue("timeZoneId", TimeZoneId);
             writer.WriteStringValue("title", Title);

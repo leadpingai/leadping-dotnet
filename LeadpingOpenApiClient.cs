@@ -8,6 +8,7 @@ using Leadping.OpenApiClient.Blog;
 using Leadping.OpenApiClient.Conversations;
 using Leadping.OpenApiClient.Events;
 using Leadping.OpenApiClient.Feedback;
+using Leadping.OpenApiClient.GoogleCalendar;
 using Leadping.OpenApiClient.Invitations;
 using Leadping.OpenApiClient.LeadStatusChanges;
 using Leadping.OpenApiClient.LeadStatuses;
@@ -87,6 +88,11 @@ namespace Leadping.OpenApiClient
         public global::Leadping.OpenApiClient.Feedback.FeedbackRequestBuilder Feedback
         {
             get => new global::Leadping.OpenApiClient.Feedback.FeedbackRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The googleCalendar property</summary>
+        public global::Leadping.OpenApiClient.GoogleCalendar.GoogleCalendarRequestBuilder GoogleCalendar
+        {
+            get => new global::Leadping.OpenApiClient.GoogleCalendar.GoogleCalendarRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The invitations property</summary>
         public global::Leadping.OpenApiClient.Invitations.InvitationsRequestBuilder Invitations
