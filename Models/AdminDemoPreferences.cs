@@ -21,6 +21,8 @@ namespace Leadping.OpenApiClient.Models
         public bool? ShowDemoMarkers { get; set; }
         /// <summary>Whether platform admin controls appear when viewing an organization.</summary>
         public bool? ShowOrganizationAdminControls { get; set; }
+        /// <summary>Whether financial metrics appear on the platform overview.</summary>
+        public bool? ShowOverviewFinancials { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Leadping.OpenApiClient.Models.AdminDemoPreferences"/> and sets the default values.
         /// </summary>
@@ -49,6 +51,7 @@ namespace Leadping.OpenApiClient.Models
                 { "showDemoData", n => { ShowDemoData = n.GetBoolValue(); } },
                 { "showDemoMarkers", n => { ShowDemoMarkers = n.GetBoolValue(); } },
                 { "showOrganizationAdminControls", n => { ShowOrganizationAdminControls = n.GetBoolValue(); } },
+                { "showOverviewFinancials", n => { ShowOverviewFinancials = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -61,6 +64,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteBoolValue("showDemoData", ShowDemoData);
             writer.WriteBoolValue("showDemoMarkers", ShowDemoMarkers);
             writer.WriteBoolValue("showOrganizationAdminControls", ShowOrganizationAdminControls);
+            writer.WriteBoolValue("showOverviewFinancials", ShowOverviewFinancials);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
