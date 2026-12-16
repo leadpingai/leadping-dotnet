@@ -113,6 +113,8 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Whether the lead is enabled.</summary>
         public bool? Enabled { get; set; }
+        /// <summary>Whether a platform admin approved source consent specifically for this lead and phone.</summary>
+        public bool? HasAdminSourceConsent { get; set; }
         /// <summary>Whether the uploader attested to automated quote texts for this phone.</summary>
         public bool? HasFileAttestation { get; set; }
         /// <summary>Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.</summary>
@@ -240,6 +242,7 @@ namespace Leadping.OpenApiClient.Models
                 { "deletedAt", n => { DeletedAt = n.GetDateTimeOffsetValue(); } },
                 { "deletedByUserId", n => { DeletedByUserId = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "hasAdminSourceConsent", n => { HasAdminSourceConsent = n.GetBoolValue(); } },
                 { "hasFileAttestation", n => { HasFileAttestation = n.GetBoolValue(); } },
                 { "hasSourceSmsConsent", n => { HasSourceSmsConsent = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -281,6 +284,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("deletedAt", DeletedAt);
             writer.WriteStringValue("deletedByUserId", DeletedByUserId);
             writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteBoolValue("hasAdminSourceConsent", HasAdminSourceConsent);
             writer.WriteBoolValue("hasFileAttestation", HasFileAttestation);
             writer.WriteBoolValue("hasSourceSmsConsent", HasSourceSmsConsent);
             writer.WriteStringValue("id", Id);

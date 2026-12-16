@@ -11,6 +11,10 @@ namespace Leadping.OpenApiClient.Models
         #pragma warning disable CS1591
         Verified,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Source consent")]
+        #pragma warning disable CS1591
+        SourceConsent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "SourceAttested")]
         #pragma warning disable CS1591
         SourceAttested,
