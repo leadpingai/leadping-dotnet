@@ -43,6 +43,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AssignedToUserId { get; set; }
 #endif
+        /// <summary>Names of the automations in which this lead is currently enrolled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AutomationNames { get; set; }
+#nullable restore
+#else
+        public List<string> AutomationNames { get; set; }
+#endif
         /// <summary>Optional profile image URL explicitly associated with the lead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -203,6 +211,7 @@ namespace Leadping.OpenApiClient.Models
                 { "archivedByUserId", n => { ArchivedByUserId = n.GetStringValue(); } },
                 { "assignedTo", n => { AssignedTo = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadTableRow_assignedTo>(global::Leadping.OpenApiClient.Models.LeadTableRow_assignedTo.CreateFromDiscriminatorValue); } },
                 { "assignedToUserId", n => { AssignedToUserId = n.GetStringValue(); } },
+                { "automationNames", n => { AutomationNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "avatarUrl", n => { AvatarUrl = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "currentLeadStatus", n => { CurrentLeadStatus = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadTableRow_currentLeadStatus>(global::Leadping.OpenApiClient.Models.LeadTableRow_currentLeadStatus.CreateFromDiscriminatorValue); } },
@@ -240,6 +249,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteIntValue("archiveReason", ArchiveReason);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadTableRow_assignedTo>("assignedTo", AssignedTo);
             writer.WriteStringValue("assignedToUserId", AssignedToUserId);
+            writer.WriteCollectionOfPrimitiveValues<string>("automationNames", AutomationNames);
             writer.WriteStringValue("avatarUrl", AvatarUrl);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadTableRow_currentLeadStatus>("currentLeadStatus", CurrentLeadStatus);

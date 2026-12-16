@@ -51,6 +51,14 @@ namespace Leadping.OpenApiClient.Models
 #else
         public string AssignedToUserId { get; set; }
 #endif
+        /// <summary>Names of the distinct automations in which this lead is currently enrolled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AutomationNames { get; set; }
+#nullable restore
+#else
+        public List<string> AutomationNames { get; set; }
+#endif
         /// <summary>Business information for the company represented by a lead contact.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -105,6 +113,8 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Whether the lead is enabled.</summary>
         public bool? Enabled { get; set; }
+        /// <summary>Whether the uploader attested to automated quote texts for this phone.</summary>
+        public bool? HasFileAttestation { get; set; }
         /// <summary>Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.</summary>
         public bool? HasSourceSmsConsent { get; set; }
         /// <summary>Stable unique identifier of the resource.</summary>
@@ -220,6 +230,7 @@ namespace Leadping.OpenApiClient.Models
                 { "archivedByUserId", n => { ArchivedByUserId = n.GetStringValue(); } },
                 { "assignedTo", n => { AssignedTo = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_assignedTo>(global::Leadping.OpenApiClient.Models.LeadResponse_assignedTo.CreateFromDiscriminatorValue); } },
                 { "assignedToUserId", n => { AssignedToUserId = n.GetStringValue(); } },
+                { "automationNames", n => { AutomationNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "company", n => { Company = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_company>(global::Leadping.OpenApiClient.Models.LeadResponse_company.CreateFromDiscriminatorValue); } },
                 { "contact", n => { Contact = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadContact>(global::Leadping.OpenApiClient.Models.LeadContact.CreateFromDiscriminatorValue); } },
                 { "contactPreferences", n => { ContactPreferences = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_contactPreferences>(global::Leadping.OpenApiClient.Models.LeadResponse_contactPreferences.CreateFromDiscriminatorValue); } },
@@ -229,6 +240,7 @@ namespace Leadping.OpenApiClient.Models
                 { "deletedAt", n => { DeletedAt = n.GetDateTimeOffsetValue(); } },
                 { "deletedByUserId", n => { DeletedByUserId = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "hasFileAttestation", n => { HasFileAttestation = n.GetBoolValue(); } },
                 { "hasSourceSmsConsent", n => { HasSourceSmsConsent = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "inquiry", n => { Inquiry = n.GetObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_inquiry>(global::Leadping.OpenApiClient.Models.LeadResponse_inquiry.CreateFromDiscriminatorValue); } },
@@ -259,6 +271,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteIntValue("archiveReason", ArchiveReason);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_assignedTo>("assignedTo", AssignedTo);
             writer.WriteStringValue("assignedToUserId", AssignedToUserId);
+            writer.WriteCollectionOfPrimitiveValues<string>("automationNames", AutomationNames);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_company>("company", Company);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadContact>("contact", Contact);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_contactPreferences>("contactPreferences", ContactPreferences);
@@ -268,6 +281,7 @@ namespace Leadping.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("deletedAt", DeletedAt);
             writer.WriteStringValue("deletedByUserId", DeletedByUserId);
             writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteBoolValue("hasFileAttestation", HasFileAttestation);
             writer.WriteBoolValue("hasSourceSmsConsent", HasSourceSmsConsent);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.LeadResponse_inquiry>("inquiry", Inquiry);
