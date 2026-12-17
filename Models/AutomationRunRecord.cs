@@ -23,6 +23,16 @@ namespace Leadping.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Booking that triggered this run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AppointmentId { get; set; }
+#nullable restore
+#else
+        public string AppointmentId { get; set; }
+#endif
+        /// <summary>Original start time used to detect a rescheduled booking.</summary>
+        public DateTimeOffset? AppointmentStartAt { get; set; }
         /// <summary>Automation ID connected to this workflow, run, or event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -173,6 +183,8 @@ namespace Leadping.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "actions", n => { Actions = n.GetCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationActionRunRecord>(global::Leadping.OpenApiClient.Models.AutomationActionRunRecord.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "appointmentId", n => { AppointmentId = n.GetStringValue(); } },
+                { "appointmentStartAt", n => { AppointmentStartAt = n.GetDateTimeOffsetValue(); } },
                 { "automationId", n => { AutomationId = n.GetStringValue(); } },
                 { "automationLineage", n => { AutomationLineage = n.GetObjectValue<global::Leadping.OpenApiClient.Models.AutomationRunRecord_automationLineage>(global::Leadping.OpenApiClient.Models.AutomationRunRecord_automationLineage.CreateFromDiscriminatorValue); } },
                 { "awaitingSmsReply", n => { AwaitingSmsReply = n.GetBoolValue(); } },
@@ -203,6 +215,8 @@ namespace Leadping.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Leadping.OpenApiClient.Models.AutomationActionRunRecord>("actions", Actions);
+            writer.WriteStringValue("appointmentId", AppointmentId);
+            writer.WriteDateTimeOffsetValue("appointmentStartAt", AppointmentStartAt);
             writer.WriteStringValue("automationId", AutomationId);
             writer.WriteObjectValue<global::Leadping.OpenApiClient.Models.AutomationRunRecord_automationLineage>("automationLineage", AutomationLineage);
             writer.WriteBoolValue("awaitingSmsReply", AwaitingSmsReply);

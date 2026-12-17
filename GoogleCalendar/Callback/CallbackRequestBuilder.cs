@@ -34,7 +34,7 @@ namespace Leadping.OpenApiClient.GoogleCalendar.Callback
         {
         }
         /// <summary>
-        /// Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+        /// Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -56,7 +56,7 @@ namespace Leadping.OpenApiClient.GoogleCalendar.Callback
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+        /// Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -84,7 +84,7 @@ namespace Leadping.OpenApiClient.GoogleCalendar.Callback
             return new global::Leadping.OpenApiClient.GoogleCalendar.Callback.CallbackRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+        /// Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CallbackRequestBuilderGetQueryParameters 
